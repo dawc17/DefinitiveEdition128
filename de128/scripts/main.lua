@@ -82,6 +82,9 @@ local underworld = require("content.underworld").install(raid_charge)
 -- prototype (content.underworld_phased) is no longer installed: Volcano's own fight is sealed.
 require("content.underworld_seals").install(underworld)
 require("content.underworld_story").install(underworld)
+-- Boss forms as looks: beating a boss unlocks the body and head it wore, to wear over any gear
+-- (Eclipse's Armory Looks mode). Titan's form is campaign only.
+require("content.boss_looks").install(underworld)
 -- Challengers: seven post-Titan duels whose first win grants the opponent's weapon.
 require("content.challengers").install(raid_charge)
 -- Deterministic forge: choose-mode recipes; reads the bosses registered above.

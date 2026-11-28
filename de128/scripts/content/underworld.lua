@@ -332,7 +332,7 @@ local function install(raid_charge_rule)
         end
     end
     return { zones = zones, battles = battles, fights = fights, templates = templates, by_battle = by_battle,
-        warriors_by_template = by_template }
+        warriors_by_template = by_template, avatar = avatar }
 end
 
 return { install = install }
