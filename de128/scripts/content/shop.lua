@@ -3,6 +3,9 @@ local sf2 = require("sf2")
 -- Shop search on every tab; sort and a type filter on the weapon, ranged and magic tabs.
 sf2.game.enable { "shop_search", "shop_sort" }
 
+-- Perk Reset is free and says FREE instead of its 1 gem (Seby, 2026-11-29).
+sf2.items.patch { item = sf2.items.get("core:items/consumable/perk_reset"), price = { gems = 0 } }
+
 -- Priced core equipment that the DE archive makes available in the normal shop.
 -- The generated table contains static data; no XML is read by the mod in game.
 -- Core identity stays base-owned. Prices, art, starting profiles, legacy paid

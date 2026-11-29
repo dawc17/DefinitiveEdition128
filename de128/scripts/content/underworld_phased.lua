@@ -155,7 +155,7 @@ local function install(underworld, raid_charge_rule)
                 name = "1", rounds = SEALS, round_time = 60, opponents = { boss },
                 rewards = {
                     [0] = { prize_base = 1 },
-                    [1] = { prize_base = 1, experience = 1, gems = 17 },
+                    [1] = { prize_base = 1, gems = 17 },   -- raid bosses give no experience
                 },
                 rules = {
                     { kind = "perk", perk = sf2.perks.get("core:perks/PERK_ANTI_SHOCK"), target = "opponent" },

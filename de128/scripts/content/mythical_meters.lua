@@ -15,10 +15,11 @@ meter("PERK_MAGMA_VOLCANO_SET", 4, {
 })
 
 -- Predator's Fury: HitsLeft counts 4 down to the bite; then the orb waits to be touched and its
--- buff waits for the next hit.
+-- buff waits for the next hit. The wait re-arms CheckForOrbTouch every 5 frames, so it shows
+-- full instead of its time left (Seby, 2026-11-29: the bar flickered once the orb was out).
 meter("PERK_KARCER_HUNGER_SET", 4, {
     { flag = "OrbBuffActive", color = "#FF5A6E" },
-    { flag = "CheckForOrbTouch", color = "#E0475A" },
+    { flag = "CheckForOrbTouch", show = "full", color = "#E0475A" },
     { variable = "HitsLeft", max = 4, count = "down", color = "#8C2F39" },
 })
 

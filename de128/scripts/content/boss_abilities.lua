@@ -52,7 +52,8 @@ local abilities = {
         hit_moves = { "de128:moves/hermit_storm_player", "de128:moves/hermit_storm_idle" } },
     earthquake = { core = "PERK_EARTHQUAKE", native = "EarthquakeRecharge", frames = 420, recharge_on_end = true,
         triggers = { "de128:moves/butcher_earthquake_player" } },
-    wasp_fly = { core = "PERK_WASPFLY", native = "WaspFlyRecharge", frames = 600,
+    -- Flight recharges in 8 seconds (Seby's Flight plan, 2026-11-29; content.special_wasp_fly).
+    wasp_fly = { core = "PERK_WASPFLY", native = "WaspFlyRecharge", frames = 480,
         triggers = { "de128:moves/wasp_fly_150", "de128:moves/wasp_fly_200",
             "de128:moves/wasp_fly_300", "de128:moves/wasp_fly_370" } },
     teleportation = { core = "PERK_TELEPORTATION", native = "TeleportationRecharge", frames = 360,
@@ -166,7 +167,7 @@ local ability_text = {
     shadow_cloak = { "LynxAbil_invisibility", "special.shadow_cloak.description" },
     hermit_storm = { "HermitAbil_storm", "special.hermit_storm.description" },
     earthquake = { "ButcherAbil_earthquake", "special.earthquake.description" },
-    wasp_fly = { "WaspAbil_flight", "WallJumpDesc" },
+    wasp_fly = { "WaspAbil_flight", "special.wasp_fly.description" },
     teleportation = { "HuntressAbil_teleportation", "special.teleportation.description" },
     assistants = { "ShogunAbil_calltoarms", "special.assistants.description" },
     rat_wave = { "RatAbil", "special.rat_wave.description" },

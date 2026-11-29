@@ -17,7 +17,7 @@ local meta = require("content.underworld_meta")
 -- the seals as they ended, the rewards counted up with Momentum, the elixir drop) instead of the
 -- game's tally. All three are drawn by Eclipse in the shop's art; this module fills them.
 --
--- Momentum: +10% coins, gems, experience and forge orbs for every seal broken since Prepare was last opened;
+-- Momentum: +10% coins, gems and forge orbs for every seal broken since Prepare was last opened;
 -- the last seal counts when the boss falls. A loss or surrender keeps the seal reached on Easy and
 -- Medium and goes back one on Hard and Very Hard; a win starts the next visit at seal 1. Progress
 -- is saved once the fight's result arrives, never mid-fight, in uw_seal_progress

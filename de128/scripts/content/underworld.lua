@@ -300,7 +300,9 @@ local function install(raid_charge_rule)
                     end
                     local rewards = {}
                     for index, r in ipairs(fight_spec.rewards) do
-                        local reward = { prize_base = r.prize_base, experience = r.experience,
+                        -- Raid bosses give no experience (Seby, 2026-11-29); the archive's
+                        -- experience = 1 rows stay in the data as provenance.
+                        local reward = { prize_base = r.prize_base,
                             gems = r.gems, currencies = r.currencies or paid_orbs[index] }
                         -- Every Underworld win (the last slot) also drops one random elixir.
                         if index > 1 and index == #fight_spec.rewards then reward.choices = elixirs.drop end

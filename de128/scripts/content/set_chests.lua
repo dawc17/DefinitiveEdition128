@@ -87,7 +87,7 @@ local chests = {
       extra = { "PERK_ITEM_SPECIAL_TIME_BOMB_WEAPON", "PERK_ITEM_SPECIAL_MAGIC_PAIN_RECHARGE_ARMOR",
           "PERK_ITEM_SPECIAL_SHIELDING_HELM", "PERK_ITEM_SPECIAL_LIFESTEAL_RANGED", "PERK_ITEM_SPECIAL_TIME_BOMB_MAGIC" } },
     -- The tenth-anniversary items: Vulture's Feather, Snow Blind, Lunatic's Eye, Harpy's Bite and
-    -- Inmate's Shackles. Revival Heal has no effect yet (content.revival_heal).
+    -- Inmate's Shackles. Their set enchantment is Revival Heal (content.revival_heal).
     { id = "revival_set_chest", name = "RevivalSetChest", text = "RevivalChestDesc", icon = PLACEHOLDER, level = 34,
       set = "revival_heal", item_set = { id = "revival_set", title = "REVIVAL_SET" },
       pieces = { "WEAPON_ANNIVERSARY_10TH", "ARMOR_ANNIVERSARY_10TH", "HELM_ANNIVERSARY_10TH", "RANGED_ANNIVERSARY_10TH", "MAGIC_ANNIVERSARY_10TH" } },

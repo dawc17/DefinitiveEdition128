@@ -9,4 +9,5 @@ return {
     rat_wave = require("content.special_rat_wave"),
     assistants = require("content.special_assistants"),
     lightning_chain = require("content.special_lightning_chain"),
+    wasp_fly = require("content.special_wasp_fly"),
 }
