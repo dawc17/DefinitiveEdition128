@@ -47,7 +47,7 @@ local RULES = {
     no_jumps = { rule = "NO_JUMPS", art = "orange" },
     earthquake = { rule = "EARTHQUAKE", art = "orange" },
     hot_ground = { rule = "HOT_GROUND", art = "red" },
-    burning = { rule = "TRANSIENT_BLEEDING", art = "red" },
+    burning = { rule = "TRANSIENT_BLEEDING", hint = "de128.uw_rule.burning", art = "red" },
     no_blocks = { rule = "NO_BLOCKS", art = "red" },
     draining_ground = { rule = "RANDOM_AREA_HEALTH_DEGENERATION", art = "jade" },
     withering = { rule = "HEALTH_DROPS", art = "jade" },
@@ -203,7 +203,7 @@ for _, name in ipairs(ORDER) do assert(meta.in_codex(name), "Seal rule " .. name
 local SHOWN = {}
 for _, name in ipairs(ORDER) do
     local rule = RULES[name]
-    local hint = rule.rule or "de128.uw_seals.hint." .. name
+    local hint = rule.hint or rule.rule or "de128.uw_seals.hint." .. name
     SHOWN[name] = { name = name, phase = PHASES[name], title = say("rule." .. name), hint = words.read(hint),
         description = words.get(hint), sprites = sprites(rule.art), art = rule.art }
 end
@@ -363,9 +363,13 @@ local function open_intermission()
     close_view(intermission)
     intermission = sf2.ui.open {
         id = "uw_seals_intermission", mount = "hud", placement = { anchor = "top", x = 0, y = 150 },
-        root = { kind = "column", width = 220, height = 64, gap = 6, children = {
-            { id = "time", kind = "progress", width = 200, height = 8, value = 1, style = { fill_color = run.boss.glow } },
+        -- The time left runs under the button, in a dark sleeve (Seby 2026-11-29). Eclipse darkens
+        -- the view under the pause screen and hides it in photo mode.
+        root = { kind = "column", width = 220, height = 72, gap = 6, children = {
             { id = "prepare", kind = "button", width = 200, height = 48, text = TEXT["hud.prepare"], on_click = open_prepare },
+            { id = "time_sleeve", kind = "row", width = 180, height = 18, style = { background_color = "#24160ED9" }, children = {
+                { id = "time", kind = "progress", width = 170, height = 10, value = 1, style = { fill_color = run.boss.glow } },
+            } },
         } },
     }
 end

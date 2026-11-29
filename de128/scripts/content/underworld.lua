@@ -175,6 +175,9 @@ local function install(raid_charge_rule)
     -- Generated rule rows are already rule tables ({ kind = ..., ... }) with the same field
     -- names. Only two things are resolved here: the shared RaidCharge rule, and a group's
     -- description key, which names a localization in content.underworld_text.
+    -- The Underworld's burning rule sits on the player alone (the boss never burns), so the
+    -- game's "passes between fighters" line was wrong for it (Seby, 2026-11-28).
+    local OWN_DESCRIPTION = { TRANSIENT_BLEEDING = "de128.uw_rule.burning" }
     local function rule_table(spec)
         if spec.kind == "raid_charge" then return raid_charge_rule end
         if spec.kind == "group" or spec.kind == "random" then
@@ -182,7 +185,10 @@ local function install(raid_charge_rule)
             for key, value in pairs(spec) do rule[key] = value end
             rule.rules = {}
             for index, child in ipairs(spec.rules) do rule.rules[index] = rule_table(child) end
-            if spec.description then rule.description = text[spec.description] end
+            if spec.description then
+                local own = OWN_DESCRIPTION[spec.description]
+                rule.description = own and words.get(own) or text[spec.description]
+            end
             return rule
         end
         return spec

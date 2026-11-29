@@ -49,13 +49,17 @@ end
 -- holding the Desolator. Titan himself keeps the game's sword and lock. The game's and DE's
 -- MAGIC_MIND_THROW carry the MindThrow perk, which starts the throw's second phase
 -- (MindThrowPlayer2); the reward copy carries it too.
-sf2.moves.patch {
-    move = "MindThrowPlayer",
-    item_locks = { add = { {
-        source_item = "core:items/weapon/WEAPON_TITAN_GIANT_SWORD",
-        item = require("content.equipment").titans_desolator,
-    } } },
-}
+-- Titan's Harpoon (TitansHarpoonPlayerStart) carries the same lock on Titan's sword by name, so
+-- the reward harpoon did nothing even with the Desolator in hand (Seby, 2026-11-28).
+for _, move in ipairs { "MindThrowPlayer", "TitansHarpoonPlayerStart" } do
+    sf2.moves.patch {
+        move = move,
+        item_locks = { add = { {
+            source_item = "core:items/weapon/WEAPON_TITAN_GIANT_SWORD",
+            item = require("content.equipment").titans_desolator,
+        } } },
+    }
+end
 sf2.items.patch { item = mind_throw, perks = { { perk = sf2.perks.get("core:perks/MindThrow") } } }
 
 return { form = form, helm = helm, harpoon = harpoon, mind_throw = mind_throw }

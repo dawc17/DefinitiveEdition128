@@ -1,11 +1,11 @@
 local sf2 = require("sf2")
 
--- War Whirl: armored while whirling, and Glory in Death, a once-per-round last stand.
+-- War Whirl: armored while whirling, and Glory in Death, a once-per-round last stand. Glory in
+-- Death shows no status icon (Seby 2026-11-29).
 local WHIRL = "de128:moves/war_whirl_player"
 local MELEE_BONUS = 1.5
 local BURN_SHARE = 0.02         -- of max health, every second
 local BURN_EVERY = 60
-local glory_icon = sf2.assets.sprite("core:ui/skills/IconPainRage_Blue")
 
 return {
     state = { used = false, burning = false, burn_clock = 0, enlightenment_off = false },
@@ -27,7 +27,6 @@ return {
         fighter:change_health(combat.self.max_health - combat.self.health)
         self.state.used = true
         self.state.burning = true
-        fighter:show_status_icon("glory", glory_icon, 3600)
     end,
 
     on_post_hit = function(self, fighter, event)

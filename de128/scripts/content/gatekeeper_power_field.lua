@@ -13,7 +13,9 @@ sf2.moves.patch { move = "AbilityGateKeeperPowerField", disable = true }
 -- is 10-11); the cast has 3 frames per sample from sample 1 (sample 8 is frame 24,
 -- 13 is 39, 20 is 60, and its sample 26 starts on frame 78 and ends on frame 80).
 -- The native effects draw behind the fighters, where a dark silhouette hides them, so these
--- draw in front.
+-- draw in front. The native cast's ElectroEffect (one mgc_effect_shocker arc, placed by
+-- Gatekeeper's body macro nodes) is left out: on stomach and chest it hung on the leg as a stray
+-- arc (Seby 2026-11-29).
 --
 -- The electricity around the caster (PowerFieldEffect, PowerFieldEffect2) was the surge's, as in
 -- the native move, but an actor's effects stop when it is deleted, and the surge deletes itself
@@ -65,13 +67,6 @@ local cast = sf2.moves.register {
     only_for = { any = abilities.lock("power_field") },
     windows = { uninterruptible = { to = 80 }, block = { from = 78 } },
     on = {
-        [39] = { effect = {
-            name = "ElectroEffect", core_sequence = "mgc_effect_shocker",
-            scale = 0.75, time_scale = 2,
-            -- Body points every rig has: this also plays on the player, not only on Gatekeeper.
-            attach = { of = "self", root_point = "stomach", attach_point = "chest",
-                offset_x = -54, offset_y = -12, start_rotation = -78 },
-        } },
         [60] = { { projectile = {
             name = "AbilityPowerField", core_skeleton = "SkeletonMagic",
             item = aura_item, start = surge,

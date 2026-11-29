@@ -29,16 +29,22 @@ local TUNING = {
 -- The bolts are Hermit Storm's: its hidden HERMIT_STORM item and the falling bolt of
 -- HermitStormMiddle (vanillaXml moves.xml; the animations are byte-identical copies). Like the
 -- native bolt it takes its height from the clip and only lines up across, its Magic-Node2_1
--- over a point. Frames (first sample 4, 3 frames a sample): the flash at sample 10 (frame 21),
--- the attack from sample 11 to the end, the screen shake at sample 13 (frame 30).
+-- over a point. The flash comes at sample 10, the attack from sample 11 to the end and the
+-- screen shake at sample 13. The strike keeps Hermit's pace (3 frames a sample: frames 21 and
+-- 30); the cast's row plays at the pace of Dandy's own chain bolts (LightingChain50 and after,
+-- MidFrames 4: 5 frames a sample, frames 35 and 50), which Hermit's pace looked sped up
+-- against (Seby 2026-11-29).
 local storm_item = sf2.items.get("core:items/magic/HERMIT_STORM")
 local CHILD = { weapon = { item = "HERMIT_STORM" }, rig = "SkeletonMagic" }
 local ROW_ACTOR = "de128.lightning_chain_bolt"
 local STRIKE_ACTOR = "de128.lightning_chain_strike"
 
 -- spec: id, actor (the child's name), over (the point it falls on), damage, contact (how it
--- hits: its edge, or direct to always reach the enemy), and events/face for how it starts.
+-- hits: its edge, or direct to always reach the enemy), events/face for how it starts, and
+-- dandy_pace for the row's slower bolts.
 local function bolt(spec)
+    local pace = spec.dandy_pace and 5 or 3
+    local function sample_frame(sample) return (sample - 4 + 1) * pace end
     -- HermitStormMiddle's attack; "HermitStorm" is the storm's own knockdown (OverheadHitFall).
     local attack = {
         from_sample = 11, damage = { amount = spec.damage, magic = 0, unarmed = -25 },
@@ -50,7 +56,7 @@ local function bolt(spec)
     return sf2.moves.register {
         id = spec.id, animation = sf2.assets.binary("animations/hermit_storm_middle"),
         inherit = { "MagicMissileFly", "MagicMissile" },
-        first_sample = 4, priority = 500,
+        first_sample = 4, frames_per_sample = spec.dandy_pace and pace or nil, priority = 500,
         no_wall_repulsion = true, no_magic_recharge = true,
         align = { axes = { "x", "z" }, pivot = { node = "Magic-Node2_1" }, position = spec.over },
         events = spec.events, face = spec.face,
@@ -58,12 +64,12 @@ local function bolt(spec)
         only_for = CHILD,
         attacks = { attack },
         on = {
-            [21] = {
+            [sample_frame(10)] = {
                 { effect = { name = "LightningChainBolt", core_sequence = "mgc_effect_lightning_end",
                     scale = 1.2, time_scale = 2, position = { node = "Magic-Node2_1", y = -230 } } },
                 { sound = { "snd_hermit_lightning", "snd_hermit_lightning2" } },
             },
-            [30] = { shake = { effect_time = 60, amplitude_x = 7, frequency_x = 1,
+            [sample_frame(13)] = { shake = { effect_time = 60, amplitude_x = 7, frequency_x = 1,
                 amplitude_y = 18, frequency_y = 0.5 } },
             finish = { delete_actor = "self" },
         },
@@ -76,7 +82,8 @@ local row = {}
 for index = 1, TUNING.bolts do
     row[index] = bolt { id = "lightning_chain_bolt_" .. index, actor = ROW_ACTOR,
         over = { node = "pelvis", of = "parent", x = TUNING.first_bolt + (index - 1) * TUNING.bolt_step },
-        damage = TUNING.bolt_damage, contact = { edges = { "HermitStorm-Edge1" } }, face = "with_parent" }
+        damage = TUNING.bolt_damage, contact = { edges = { "HermitStorm-Edge1" } }, face = "with_parent",
+        dandy_pace = true }
 end
 
 -- The strike is called from Lua on the enemy, so Eclipse first places the new child. A moment's

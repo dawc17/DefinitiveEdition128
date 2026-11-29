@@ -87,9 +87,13 @@ wave_start {
     },
 }
 
+-- The core chest_laser_ray_player.bytes is a byte copy of magic_death_ray_player (Dandy's
+-- Lightning Chain pose); the Definitive Edition's own chest laser clip, same length and timing,
+-- ships with the mod (content.ability_magics also gives it to Plasma Cutter, Seby 2026-11-29).
 sf2.moves.patch {
     move = "PerkFearRayPlayer",
     when = { not_mod = { "Stun", abilities.ready("fear_ray") } },
+    animation = { expected = "chest_laser_ray_player.bytes", value = sf2.assets.binary("animations/chest_laser_ray_player") },
 }
 abilities.extend_lock("fear_ray", "PerkFearRayPlayer")
 

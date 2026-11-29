@@ -133,4 +133,15 @@ local grasp_cast = sf2.moves.register {
     },
 }
 
+-- The core chest_laser_ray_player.bytes is a byte copy of magic_death_ray_player, so the chest
+-- rays struck Dandy's Lightning Chain pose (Seby 2026-11-29). The mod's copy is the Definitive
+-- Edition's chest laser clip (same length and timing); the Fear Ray cast above already plays it,
+-- the boss's PerkFearRayPlayer takes it in content.raid_boss_abilities, and Plasma Cutter here.
+for _, move in ipairs({ "MagicFuturistPlayer", "ShopMagicFuturistPlayer", "ShopMagicTryOnFuturistRayPlayer" }) do
+    sf2.moves.patch {
+        move = move,
+        animation = { expected = "chest_laser_ray_player.bytes", value = sf2.assets.binary("animations/chest_laser_ray_player") },
+    }
+end
+
 return { items = items, fear_ray = fear_ray, grasp = grasp_cast }
