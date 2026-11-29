@@ -1,0 +1,4 @@
+type=sprite
+texture=textures/pantheon/czapla_portrait.png
+# The round portrait only, as the game's own portraits are cut (ui/users).
+rect=[99, 102, 310, 310]
