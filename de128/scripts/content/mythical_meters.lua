@@ -31,10 +31,10 @@ meter("PERK_MONK_SET_WHIRL", 3, {
 })
 
 -- Typhoon of Spirits: the same counter to 1.4 (steps at 0.5, 1 and 1.4, not even, so one bar);
--- full, the shield deflects the next strike.
+-- full, the shield deflects the next strike. Reddish brown, as the set is (Seby 2026-11-30).
 meter("PERK_SENTINEL_SET_SUPER_RETURN", 1, {
-    { flag = "WhirlActiveIcon", color = "#B7C4FF" },
-    { variable = "MyCounter", max = 1.4, color = "#6B7FD7" },
+    { flag = "WhirlActiveIcon", color = "#C8714E" },
+    { variable = "MyCounter", max = 1.4, color = "#8A3E26" },
 })
 
 -- Arcane Martial Art: stacks to four arm the arcane punch; after it lands, a 150-frame cooldown.

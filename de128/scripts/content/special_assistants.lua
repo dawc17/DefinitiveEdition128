@@ -80,10 +80,11 @@ return {
         end
         self.state.active = true
         show(fighter, 0)
-        -- Greys the button until the assistant leaves, when the real cooldown starts.
+        -- The ring stays empty while the assistant fights; it starts filling when it leaves
+        -- (Seby 2026-11-30: it used to fill from the summon and reset at the leave).
         fighter:clear_flag(self.params.key)
         fighter:set_flag(self.params.key, 900)
-        fighter:set_button_cooldown("raid_charge", 300)
+        fighter:set_button_cooldown("raid_charge", 0)
     end,
     -- The assistant's own hits reach this callback too, as hits by `event.attack.actor_id`.
     on_post_hit = function(self, fighter, event)

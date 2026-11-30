@@ -21,7 +21,6 @@ local TUNING = {
     bolt_damage = 0.30,                 -- each bolt, as the plan gives Hermit Storm's
     first_bolt = 100,                   -- units in front of the player the first bolt falls
     bolt_step = 100,                    -- each bolt this much farther than the one before
-    bolt_gap = 8,                       -- frames between bolts
     release = 57,                       -- cast frame of the first bolt (native sample 20, as Dandy's)
     raiden_frames = 300,                -- Raiden mode: 5 seconds from the row's first hit
 }
@@ -40,8 +39,8 @@ local ROW_ACTOR = "de128.lightning_chain_bolt"
 local STRIKE_ACTOR = "de128.lightning_chain_strike"
 
 -- spec: id, actor (the child's name), over (the point it falls on), damage, contact (how it
--- hits: its edge, or direct to always reach the enemy), events/face for how it starts, and
--- dandy_pace for the row's slower bolts.
+-- hits: its edge, or direct to always reach the enemy), events/face for how it starts,
+-- dandy_pace for the row's slower bolts, and keep for a bolt that hands its actor to the next.
 local function bolt(spec)
     local pace = spec.dandy_pace and 5 or 3
     local function sample_frame(sample) return (sample - 4 + 1) * pace end
@@ -71,19 +70,22 @@ local function bolt(spec)
             },
             [sample_frame(13)] = { shake = { effect_time = 60, amplitude_x = 7, frequency_x = 1,
                 amplitude_y = 18, frequency_y = 0.5 } },
-            finish = { delete_actor = "self" },
+            finish = not spec.keep and { delete_actor = "self" } or nil,
         },
     }
 end
 
 -- The row: one bolt per distance, each over the caster's pelvis that far ahead. The cast creates
--- them itself, as Hermit's storm is created, so they fall wherever the cast is played.
+-- one actor that plays the bolts one after another, each starting as the last one ends, as
+-- Dandy's own chain does (LightingChain50 after LightingChainStart, and so on): a bolt a second
+-- (Seby 2026-11-30: dropped 8 frames apart, the row came far faster than Dandy's).
 local row = {}
 for index = 1, TUNING.bolts do
     row[index] = bolt { id = "lightning_chain_bolt_" .. index, actor = ROW_ACTOR,
         over = { node = "pelvis", of = "parent", x = TUNING.first_bolt + (index - 1) * TUNING.bolt_step },
         damage = TUNING.bolt_damage, contact = { edges = { "HermitStorm-Edge1" } }, face = "with_parent",
-        dandy_pace = true }
+        events = index > 1 and { { finish = row[index - 1] } } or nil,
+        keep = index < TUNING.bolts, dandy_pace = true }
 end
 
 -- The strike is called from Lua on the enemy, so Eclipse first places the new child. A moment's
@@ -105,16 +107,13 @@ local strike = sf2.projectiles.register {
     item = storm_item, start_move = strike_hold, lifetime_frames = 120,
 }
 
--- The cast's actions: bolt N at release + (N - 1) * bolt_gap frames.
+-- The cast's action: the row's actor at the release frame. Each bolt is HermitStormMiddle from
+-- sample 4 to its last (15) at 5 frames a sample, 60 frames; the actor outlives the row.
 local function row_actions()
-    local actions = {}
-    for index, move in ipairs(row) do
-        actions[TUNING.release + (index - 1) * TUNING.bolt_gap] = { projectile = {
-            name = ROW_ACTOR, core_skeleton = "SkeletonMagic", item = storm_item, start = move,
-            lifetime_frames = 120,
-        } }
-    end
-    return actions
+    return { [TUNING.release] = { projectile = {
+        name = ROW_ACTOR, core_skeleton = "SkeletonMagic", item = storm_item, start = row[1],
+        lifetime_frames = TUNING.bolts * 60 + 60,
+    } } }
 end
 
 return {

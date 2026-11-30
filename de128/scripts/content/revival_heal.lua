@@ -10,7 +10,10 @@ local words = require("content.text")
 --     then turns blue and is a shield, draining at half speed, that absorbs up to a third of
 --     max health (hits taken empty it as they are absorbed);
 --   * a lethal blow, once a round, is spent: back to full health and the bar half fuller.
--- Each landed melee hit adds a tenth of the bar; ranged weapons, magic and abilities don't.
+-- Each landed melee or magic hit adds a tenth of the bar; ranged weapons and abilities don't
+-- (Seby 2026-11-30: magic charges it too). The bar holds still for HIT_HOLD frames after a
+-- charge: drained at once while hurt, a hit's tenth was gone in 0.6 s and the bar never
+-- seemed to fill.
 -- The game's own stub for this set is PERK_REVIVAL ("Strengthened Vitality"); DE128 shows
 -- Seby's lotus (ResearchSources/seby_2026-11-24/emoji_MythicalRevivalHeal.png) instead.
 
@@ -20,6 +23,7 @@ local HURT_DRAIN = 2 * STYLE_DRAIN
 local IDLE_DRAIN = STYLE_DRAIN
 local SHIELD_DRAIN = 0.5 * STYLE_DRAIN
 local CHARGE_PER_HIT = 0.10
+local HIT_HOLD = 60                        -- frames the bar holds after a charge
 local BAR_HEAL = 0.20                      -- max health healed over one drained bar
 local BURST_HEAL = 1 / 3                   -- max health healed when the bar fills while hurt
 local SHIELD_SIZE = 1 / 3                  -- max health a full shield absorbs
@@ -39,7 +43,7 @@ local function show_meter(self, fighter)
     fighter:set_meter(METER_KEY, { value = s.bar, color = s.shield and SHIELD_COLOR or HEAL_COLOR })
 end
 
--- A landed melee hit: a tenth of the bar. Filled while hurt it bursts into a heal; filled at
+-- A landed melee or magic hit: a tenth of the bar. Filled while hurt it bursts into a heal; filled at
 -- full health it becomes the shield; a shield is topped up.
 local function charge(self, fighter)
     local s = self.state
@@ -47,6 +51,7 @@ local function charge(self, fighter)
     if not view or view.self.max_health <= 0 then return end
     local max, health = view.self.max_health, view.self.health
     s.bar = s.bar + CHARGE_PER_HIT
+    s.hold = HIT_HOLD
     if s.bar < 1 - 1e-6 then return end
     if s.shield then
         s.bar = 1
@@ -61,7 +66,10 @@ end
 
 local behavior = {
     state = { lifetime = "round", fields = {
-        bar = 0, shield = false, revived = false, shown = -1,
+        -- A fraction of the bar: declared as a number, since a whole-number default (0) makes an
+        -- integer field and every tenth a hit added was refused, so the bar never built and the
+        -- once-a-round revive never stuck (owner's playtest, 2026-11-30).
+        bar = { type = "number", default = 0 }, shield = false, revived = false, shown = -1, hold = 0,
     } },
     -- The meter is drawn from on_tick: fight meters need a running round.
     on_round_begin = function(self, fighter)
@@ -76,7 +84,9 @@ local behavior = {
         end
         local frames = event.delta_frames or 1
         local max, health = view.self.max_health, view.self.health
-        if s.shield then
+        if s.hold > 0 then
+            s.hold = math.max(0, s.hold - frames)
+        elseif s.shield then
             s.bar = s.bar - SHIELD_DRAIN * frames
             if s.bar <= 0 then s.bar, s.shield = 0, false end
         elseif health < max - FULL then
@@ -91,9 +101,9 @@ local behavior = {
         show_meter(self, fighter)
     end,
     on_post_hit = function(self, fighter, event)
-        -- Only landed melee hits count: not ranged, magic or ability moves.
-        if event.target ~= "opponent" or event.blocked or event.ranged or event.magic then return end
-        if not (event.weapon or event.unarmed) then return end
+        -- Landed melee and magic hits count: not ranged or ability moves.
+        if event.target ~= "opponent" or event.blocked or event.ranged then return end
+        if not (event.weapon or event.unarmed or event.magic) then return end
         if fighter:animation_is("BossAbility") or fighter:animation_is("Ability") then return end
         charge(self, fighter)
         show_meter(self, fighter)
