@@ -18,6 +18,7 @@ require("content.combat_equipment")
 -- Rifle and Musket Super Slash recharge for 3 seconds; the Musket ball flies faster.
 require("content.rifle_musket")
 require("content.chinese_swords")
+require("content.weapon_lab")
 require("content.restored_weapons")
 require("content.sphere1")
 require("content.sphere2")
