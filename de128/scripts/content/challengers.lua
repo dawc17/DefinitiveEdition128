@@ -168,7 +168,9 @@ local function install(raid_charge_rule)
             id = c.battle, page = sf2.map.get("core:zones/" .. c.zone), type = "final",
             x = c.x, y = c.y, alias = text.key(c.alias), title = text.key(c.title),
             description = text.key(c.description), icon = c.key,
-            icons = { base = sprite("battlebtn" .. c.key .. "_base"), active = sprite("battlebtn" .. c.key .. "_active") },
+            icons = { base = sprite("battlebtn" .. c.key .. "_base"), active = sprite("battlebtn" .. c.key .. "_active"),
+                -- Generated from base and active (Tools/Recovery/BuildDE128PressedBattleIcons.py).
+                pressed = sprite("battlebtn" .. c.key .. "_pressed") },
             preview = sprite("preview_" .. c.key), location = c.location,
             music = sf2.assets.audio("core:gamedata/music/" .. c.music),
             fights = {
