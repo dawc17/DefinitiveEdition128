@@ -28,15 +28,38 @@ local elixirs = require("content.underworld_elixirs")
 -- Every archived Underworld battle music id is supplied by DE128, including
 -- tracks which the base game would otherwise resolve to a substitute.
 -- Sources and exact id coverage: Tools/ExtractDE128UnderworldArt.py.
+-- Each archive track name and its audio: the core track it matches by content (DE128 no longer
+-- ships a copy), or DE128's own file for the two the base game lacks.
 local OWNED_MUSIC = {
-    burning_town_old = true, crystal = true, dark_ritual = true, drakaina = true,
-    fatum = true, fear = true, fight_halloween2019 = true, fight_halloween2022 = true,
-    fight_independence_day = true, fight38_sakura_forest = true, fight43_bihu_india = true,
-    flying_rocks = true, fungus = true, halls_of_the_dead_heroes = true,
-    holyman7 = true, holyman8 = true, hunger = true, ninja_in_the_night_old = true,
-    raid_hw24 = true, raid_newyear18 = true, raids_berstuuk = true, raids_blackness = true,
-    raids_freeze = true, raids_gatekeeper = true, raids_hunter = true, raids_saturn = true,
-    raids_shurale = true, vortex = true, vulcan = true,
+    burning_town_old = "core:gamedata/music/burning_town_old",
+    crystal = "core:gamedata/music/the_crystal_dungeon",
+    dark_ritual = "core:gamedata/music/the_dark_ritual",
+    drakaina = "core:gamedata/music/the_ethernal_battlefield",
+    fatum = "core:gamedata/music/the_fatum",
+    fear = "core:gamedata/music/the_inevitability",
+    fight38_sakura_forest = "core:gamedata/music/the_sakura_forest",
+    fight43_bihu_india = "core:gamedata/music/bihu_india",
+    fight_halloween2019 = "audio/underworld/fight_halloween2019",
+    fight_halloween2022 = "core:gamedata/music/hw22",
+    fight_independence_day = "core:gamedata/music/the_bearfoot_tribe",
+    flying_rocks = "core:gamedata/music/the_flying_rocks",
+    fungus = "core:gamedata/music/the_underworld_passage",
+    halls_of_the_dead_heroes = "core:gamedata/music/the_halls_of_the_dead_heroes",
+    holyman7 = "core:gamedata/music/the_rats_underworld",
+    holyman8 = "core:gamedata/music/lord_of_the_lies",
+    hunger = "core:gamedata/music/raids_hunger",
+    ninja_in_the_night_old = "audio/campaign/ninja_in_the_night_old",
+    raid_hw24 = "core:gamedata/music/raid_hw24",
+    raid_newyear18 = "core:gamedata/music/new_year_18",
+    raids_berstuuk = "core:gamedata/music/raids_berstuuk",
+    raids_blackness = "core:gamedata/music/raids_blackness",
+    raids_freeze = "core:gamedata/music/the_christmas_ride",
+    raids_gatekeeper = "core:gamedata/music/raids_gatekeeper",
+    raids_hunter = "core:gamedata/music/shadow_magic",
+    raids_saturn = "core:gamedata/music/raids_saturn",
+    raids_shurale = "core:gamedata/music/raids_shurale",
+    vortex = "core:gamedata/music/the_ancient_evil",
+    vulcan = "core:gamedata/music/the_underworld_demon",
 }
 local OWNED_BUTTONS = {
     BattleBtnArchitect = true, BattleBtnHalloween = true, BattleBtnLamb = true, BattleBtnNrityu = true,
@@ -197,7 +220,7 @@ local function install(raid_charge_rule)
     local owned_music = {}
     local function music(name)
         assert(OWNED_MUSIC[name], "Missing DE128 Underworld music source for " .. tostring(name))
-        owned_music[name] = owned_music[name] or sf2.assets.audio("audio/underworld/" .. name)
+        owned_music[name] = owned_music[name] or sf2.assets.audio(OWNED_MUSIC[name])
         return owned_music[name]
     end
     local zones, battles, fights = {}, {}, {}

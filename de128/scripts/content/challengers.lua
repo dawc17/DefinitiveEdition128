@@ -4,12 +4,12 @@ local shared = require("content.sensei_state")
 
 -- The seven post-Titan Challengers (owner stages.xml ZONE_1..ZONE_6 Challenger and
 -- ZONE_6 Challenger_2; quests UnlockChallengerBattles and DropWeapon_<Name>).
--- Art and music ship with DE128 (Tools/ExtractDE128ChallengerArt.py).
+-- Art ships with DE128 (Tools/ExtractDE128ChallengerArt.py); the music is the core tracks.
 local CHALLENGERS = {
     {
         key = "trickster", zone = "zone_1", battle = "challenger_trickster", x = 150, y = -55,
         alias = "characterTrickster", title = "TRICKSTER_Title", description = "descTrickster",
-        location = "core:locations/mountain", music = "samurai_spirit", experience = 0,
+        location = "core:locations/mountain", music = "the_samurai_spirit", experience = 0,
         first_name = "NAME_TRICKSTER", avatar = "man_nunchaku_new", voice = "Male",
         items = { "weapon/WEAPON_NUNCHAKU", "armor/ARMOR_RONIN", "helm/HELM_CONICAL_HAT" }, skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_OVERHEAT_WEAPON",
@@ -22,7 +22,7 @@ local CHALLENGERS = {
     {
         key = "hawk", zone = "zone_2", battle = "challenger_hawk", x = 10, y = 145,
         alias = "NAME_HAWK", title = "HAWK_Title", description = "descHawk",
-        location = "core:locations/sakura", music = "blade_dance", experience = 1,
+        location = "core:locations/sakura", music = "the_blade_dance", experience = 1,
         first_name = "NAME_HAWK", avatar = "man_ninja_naginata_new", voice = "Male",
         items = { "weapon/WEAPON_NAGINATA", "armor/ARMOR_GREEN", "helm/HELM_GREEN_MASK" }, skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_BLOODRAGE_WEAPON",
@@ -46,7 +46,7 @@ local CHALLENGERS = {
     {
         key = "fisher", zone = "zone_4", battle = "challenger_fisher", x = 105, y = -105,
         alias = "NAME_FISHER", title = "FISHER_Title", description = "descFisher",
-        location = "core:locations/heaven", music = "heavenly_clouds", experience = 1,
+        location = "core:locations/heaven", music = "clouds_heaven", experience = 1,
         first_name = "NAME_FISHER", avatar = "man_cool_staff_new", voice = "Male",
         items = { "weapon/WEAPON_WANDERER_STAFF", "armor/ARMOR_DRAGON", "helm/HELM_SILVER",
             "ranged/RANGED_HEAVY_SHURIKENS", "magic/MAGIC_BOMB" },
@@ -72,7 +72,7 @@ local CHALLENGERS = {
         -- (-505, 100) and (295, -220) differ from the shipped game's map (owner screenshot).
         key = "ronin", zone = "zone_6", battle = "challenger_ronin", x = -440, y = 155,
         alias = "NAME_RONIN", title = "RONIN_Title", description = "descRonin",
-        location = "core:locations/waterfall", music = "sky_isles", experience = 1,
+        location = "core:locations/waterfall", music = "the_sky_isles", experience = 1,
         first_name = "NAME_RONIN", avatar = "man_dadao_janissary_new", voice = "Male",
         items = { "weapon/WEAPON_DADAO_JANISSARY", "armor/ARMOR_BIG_QUILTED", "helm/HELM_TWO_FACED",
             "ranged/RANGED_KUNAI_OF_WIND", "magic/MAGIC_WATER_BALL" },
@@ -170,7 +170,7 @@ local function install(raid_charge_rule)
             description = text.key(c.description), icon = c.key,
             icons = { base = sprite("battlebtn" .. c.key .. "_base"), active = sprite("battlebtn" .. c.key .. "_active") },
             preview = sprite("preview_" .. c.key), location = c.location,
-            music = sf2.assets.audio("audio/challenger/" .. c.music),
+            music = sf2.assets.audio("core:gamedata/music/" .. c.music),
             fights = {
                 {
                     opponents = { opponent }, rules = rules,

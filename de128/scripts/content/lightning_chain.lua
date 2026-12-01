@@ -53,7 +53,7 @@ local function bolt(spec)
     }
     for key, value in pairs(spec.contact) do attack[key] = value end
     return sf2.moves.register {
-        id = spec.id, animation = sf2.assets.binary("animations/hermit_storm_middle"),
+        id = spec.id, animation = sf2.assets.binary("core:gamedata/animations/binary/hermit_storm_middle"),
         inherit = { "MagicMissileFly", "MagicMissile" },
         first_sample = 4, frames_per_sample = spec.dandy_pace and pace or nil, priority = 500,
         no_wall_repulsion = true, no_magic_recharge = true,
@@ -92,7 +92,7 @@ end
 -- hold comes first; the bolt that follows takes the clip's height again and lines up over the
 -- enemy, as HermitStormMiddle0 does, and reaches the enemy without needing to touch it.
 local strike_hold = sf2.moves.register {
-    id = "lightning_chain_strike_hold", animation = sf2.assets.binary("animations/hermit_storm_start"),
+    id = "lightning_chain_strike_hold", animation = sf2.assets.binary("core:gamedata/animations/binary/hermit_storm_start"),
     inherit = { "MagicMissileFly", "MagicMissile" },
     first_sample = 10, last_sample = 11, priority = 500,
     no_wall_repulsion = true, no_magic_recharge = true,

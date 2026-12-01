@@ -49,7 +49,7 @@ local function quake_actions()
 end
 
 local quake_move = sf2.moves.register {
-    id = "stone_fetters_quake", animation = sf2.assets.binary("animations/rule_earthquake"),
+    id = "stone_fetters_quake", animation = sf2.assets.binary("core:gamedata/animations/binary/rule_earthquake"),
     frames_per_sample = 5, first_sample = 2, priority = 500,
     no_wall_repulsion = true, no_magic_recharge = true,
     face = "with_parent",                 -- RuleEarthquakeHit's SetDirection: the parent's back wall to its front

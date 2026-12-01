@@ -17,7 +17,7 @@ local LIFETIME_FRAMES = 300     -- a limit only; each bodyguard removes itself a
 
 local function move_id(id) return sf2.mod.id .. ":moves/" .. id end
 
-local function clip(name) return sf2.assets.binary("animations/" .. name) end
+local function clip(name) return sf2.assets.binary("core:gamedata/animations/binary/" .. name) end
 
 local function strike(from, to, edges, amount, impulse, hit)
     return { {

@@ -9,7 +9,7 @@ end
 -- Game frames: the shop moves have 2 frames per sample from sample 1 (sample 7 is frames
 -- 14-15, 15 is 30-31, 22 is 44-45).
 local animation = {
-    player = sf2.assets.binary("animations/big_sphere_player"),
+    player = sf2.assets.binary("core:gamedata/animations/binary/big_sphere_player"),
 }
 local moves = {}
 

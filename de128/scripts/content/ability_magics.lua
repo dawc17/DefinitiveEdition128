@@ -64,7 +64,7 @@ for n, frame in ipairs({ 0, 12, 21, 30, 39, 48 }) do
 end
 local fear_ray_beam = sf2.moves.register {
     id = "fear_ray_magic_beam",
-    animation = sf2.assets.binary("animations/fire_pillar_end"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/fire_pillar_end"),
     inherit = { "MagicMissileStart", "MagicFearRay", "MagicMissile", "MissileStart", "NoAutoDelete", "MagicMissileFly" },
     first_sample = 2, priority = 500,
     no_wall_repulsion = true, no_interpolation_frames = true, no_magic_recharge = true,
@@ -90,7 +90,7 @@ local fear_ray_beam = sf2.moves.register {
 local fear_when, fear_for = cast_when("FearRayMagic")
 local fear_ray = sf2.moves.register {
     id = "fear_ray_magic_player",
-    animation = sf2.assets.binary("animations/chest_laser_ray_player"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/chest_laser_ray_player_de"),
     inherit = { "1key", "MagicPlayer", "Controlled", "SoundStrike" },
     type = "attack", first_sample = 1, priority = 110,
     only_for = fear_for, when = fear_when,
@@ -117,7 +117,7 @@ local fear_ray = sf2.moves.register {
 local grasp_when, grasp_for = cast_when("GraspOfDarknessMagic")
 local grasp_cast = sf2.moves.register {
     id = "grasp_of_darkness_magic_player",
-    animation = sf2.assets.binary("animations/darkness_hug_player"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/darkness_hug_player"),
     inherit = { "1key", "MagicPlayer", "Controlled", "SoundStrike" },
     type = "attack", first_sample = 2, priority = 110,
     no_wall_repulsion = true,
@@ -140,7 +140,7 @@ local grasp_cast = sf2.moves.register {
 for _, move in ipairs({ "MagicFuturistPlayer", "ShopMagicFuturistPlayer", "ShopMagicTryOnFuturistRayPlayer" }) do
     sf2.moves.patch {
         move = move,
-        animation = { expected = "chest_laser_ray_player.bytes", value = sf2.assets.binary("animations/chest_laser_ray_player") },
+        animation = { expected = "chest_laser_ray_player.bytes", value = sf2.assets.binary("core:gamedata/animations/binary/chest_laser_ray_player_de") },
     }
 end
 

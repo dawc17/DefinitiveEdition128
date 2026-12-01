@@ -56,7 +56,7 @@ for _, variant in ipairs(variants) do
     end
     moves[variant.suffix] = sf2.moves.register {
         id = "wasp_fly_" .. variant.suffix,
-        animation = sf2.assets.binary("animations/" .. variant.binary),
+        animation = sf2.assets.binary("core:gamedata/animations/binary/" .. variant.binary),
         inherit = { "1key", "WaspFly", "BossAbility", "Controlled", "SoundStrike" },
         no_wall_repulsion = true, first_sample = 1, priority = 110,
         align = { axes = { "x", "z" }, pivot = { animation = true },

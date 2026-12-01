@@ -8,7 +8,7 @@ local form = sf2.items.register {
     id = "titans_form",
     display_name = words.own("titan_reward.BODY_TITAN", "BODY_TITAN"),
     icon = sf2.assets.sprite("core:UI/Items/UnknownItems.img_armor_unknown"),
-    model = sf2.assets.model("models/titan/mdl_body_titan"),
+    model = sf2.assets.model("core:gamedata/models/mdl_body_titan"),
     initial_stats = { body_defense = 1, unarmed_damage = 1 },
 }
 local helm = sf2.items.register {
@@ -16,7 +16,7 @@ local helm = sf2.items.register {
     id = "titans_helm",
     display_name = words.own("titan_reward.HEAD_TITAN", "HEAD_TITAN"),
     icon = sf2.assets.sprite("core:UI/Items/UnknownItems.img_helm_unknown"),
-    model = sf2.assets.model("models/titan/mdl_head_titan"),
+    model = sf2.assets.model("core:gamedata/models/mdl_head_titan"),
     initial_stats = { head_defense = 1 },
 }
 local harpoon = sf2.items.register {
@@ -24,7 +24,7 @@ local harpoon = sf2.items.register {
     id = "titans_harpoon",
     display_name = words.own("titan_reward.RANGED_TITANS_HARPOON", "RANGED_TITANS_HARPOON"),
     icon = sf2.assets.sprite("core:UI/Items/UnknownItems.img_ranged_unknown"),
-    model = sf2.assets.model("models/titan/mdl_ranged_titans_harpoon"),
+    model = sf2.assets.model("core:gamedata/models/mdl_ranged_titans_harpoon_de"),
     subtype = "TitansHarpoon",
     initial_stats = { ranged_damage = 1 },
 }
@@ -33,7 +33,7 @@ local mind_throw = sf2.items.register {
     id = "titans_mind_throw",
     display_name = words.own("titan_reward.MAGIC_MIND_THROW", "MAGIC_MIND_THROW"),
     icon = sf2.assets.sprite("core:UI/Items/UnknownItems.img_magic_unknown"),
-    model = sf2.assets.model("models/titan/mdl_magic_fireball"),
+    model = sf2.assets.model("core:gamedata/models/mdl_magic_fireball"),
     subtype = "MindThrow",
     initial_stats = { magic_damage = 1 },
 }

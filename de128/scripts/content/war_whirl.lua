@@ -32,7 +32,7 @@ end
 -- 80 on frame 242).
 local move = sf2.moves.register {
     id = "war_whirl_player",
-    animation = "animations/boss_war_ability",
+    animation = "core:gamedata/animations/binary/boss_war_ability",
     inherit = { "1key", "MagicPlayer", "Controlled", "SoundStrike" },
     first_sample = 1, last_sample = 81, priority = 110,
     events = "controlled",

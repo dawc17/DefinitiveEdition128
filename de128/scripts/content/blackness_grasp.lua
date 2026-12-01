@@ -28,7 +28,7 @@ end
 local HAND_WAIT = "GraspHandWait"
 local hand_attack = sf2.moves.register {
     id = "blackness_grasp_hand_attack",
-    animation = sf2.assets.binary("animations/magic_empty"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/magic_empty"),
     inherit = { "BossAbility", "MagicMissileFly", "MagicMissile" },
     frames_per_sample = 5, first_sample = 3, last_sample = 14, priority = 500,
     no_interpolation_frames = true, no_magic_recharge = true,
@@ -53,7 +53,7 @@ local hand_attack = sf2.moves.register {
 
 local hand_start = sf2.moves.register {
     id = "blackness_grasp_hand_start",
-    animation = sf2.assets.binary("animations/magic_empty"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/magic_empty"),
     inherit = { "BossAbility", "MagicMissileFly", "MagicMissile" },
     first_sample = 2, priority = 500, no_magic_recharge = true,
     align = { axes = { "x", "z" }, pivot = { node = "Magic-Node2_1" },
@@ -74,7 +74,7 @@ local hand_start = sf2.moves.register {
 
 local cast = sf2.moves.register {
     id = "blackness_grasp_player",
-    animation = sf2.assets.binary("animations/darkness_hug_player"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/darkness_hug_player"),
     inherit = { "1key", "BossAbility", "Controlled", "SoundStrike" },
     type = "attack", first_sample = 2, priority = 200,
     no_wall_repulsion = true,

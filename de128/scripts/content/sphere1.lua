@@ -44,7 +44,7 @@ end
 
 -- Shop preview: the fighter casts a sphere that plays its effects and vanishes.
 local preview = register("shop_magic_sphere1", {
-    animation = "animations/fireball_start", inherit = { "MagicShop", "MagicMissileFly", "MagicMissile", family },
+    animation = "core:gamedata/animations/binary/fireball_start", inherit = { "MagicShop", "MagicMissileFly", "MagicMissile", family },
     first_sample = 2, priority = 1, no_wall_repulsion = true, no_interpolation_frames = true, no_magic_recharge = true,
     events = { "birth" },
     align = { axes = { "x", "z" }, pivot = { animation = true }, position = { animation = "parent" } },
@@ -63,7 +63,7 @@ for _, shop in ipairs({
     { id = "shop_magic_try_on_sphere1_player", template = "ShopTryOn", stage = "try_on" },
 }) do
     register(shop.id, {
-        animation = "animations/fireball_player", inherit = { shop.template, "StanceShop", "StageStance", "Stance" },
+        animation = "core:gamedata/animations/binary/fireball_player", inherit = { shop.template, "StanceShop", "StageStance", "Stance" },
         first_sample = 2, priority = 1, no_interpolation_frames = true, ends_stage = true,
         events = { { round_stage = shop.stage } }, face = "enemy",
         align = { axes = { "x", "z" }, pivot = { node = "right_heel" }, position = { pivot = "self", x = -80 } },
@@ -73,7 +73,7 @@ for _, shop in ipairs({
 end
 
 register("shop_magic_try_on_sphere1_start", {
-    animation = "animations/fireball_start", inherit = { "MagicShopTryOn", "MagicMissileFly", "MagicMissile", family },
+    animation = "core:gamedata/animations/binary/fireball_start", inherit = { "MagicShopTryOn", "MagicMissileFly", "MagicMissile", family },
     first_sample = 2, priority = 1, no_wall_repulsion = true, no_interpolation_frames = true, no_magic_recharge = true,
     events = { "birth" },
     align = { axes = { "x", "z" }, pivot = { animation = true }, position = { animation = "parent" } },
@@ -86,7 +86,7 @@ register("shop_magic_try_on_sphere1_start", {
 })
 
 register("shop_magic_try_on_sphere1_end", {
-    animation = "animations/fireball_middle", inherit = { "MagicMissileEnd", "MagicMissileFly", "MagicMissile", family },
+    animation = "core:gamedata/animations/binary/fireball_middle", inherit = { "MagicMissileEnd", "MagicMissileFly", "MagicMissile", family },
     first_sample = 1, priority = 500, no_magic_recharge = true, velocity = { x = 30 },
     events = { "finish" },
     align = { axes = { "x", "y", "z" }, pivot = { node = "Magic-Node2_1" }, position = SPHERE_NODE },

@@ -23,7 +23,7 @@ sf2.moves.patch { move = "Win_HermitStorm", disable = true }
 -- The victory pose outranks the idle (999): with no uninterruptible end inside the idle any
 -- more, a round won during the cast reaches it at the idle's end instead (archive: 100).
 local win = sf2.moves.register {
-    id = "hermit_storm_win", animation = sf2.assets.binary("animations/hermit_super_attack_idle"),
+    id = "hermit_storm_win", animation = sf2.assets.binary("core:gamedata/animations/binary/hermit_super_attack_idle"),
     inherit = { "Win", "EndStance", "StageStance", "Stance" },
     last_sample = 54, priority = 1000,
     ends_stage = true,
@@ -54,7 +54,7 @@ for _, frame in ipairs({ 0, 24, 48, 72, 96, 120, 144 }) do
     idle_actions[frame] = { sound = { "snd_hermit_storm_idle" } }
 end
 local idle = sf2.moves.register {
-    id = "hermit_storm_idle", animation = sf2.assets.binary("animations/hermit_super_attack_idle"),
+    id = "hermit_storm_idle", animation = sf2.assets.binary("core:gamedata/animations/binary/hermit_super_attack_idle"),
     first_sample = 3, last_sample = 54, priority = 999,
     -- No rig requirement here (the ability lock only), so the left-heel default does not apply.
     mirror = "left_heel", tactic_equivalent = "StanceIdle", ends_stage = true,
@@ -80,7 +80,7 @@ end
 -- storm's hum stop, and the stance idle takes over when it ends. In the cast it counts from
 -- frame 84, after the last attack. Its start begins the recharge (content.boss_abilities).
 sf2.moves.register {
-    id = "hermit_storm_cancel", animation = sf2.assets.binary("animations/hermit_super_attack"),
+    id = "hermit_storm_cancel", animation = sf2.assets.binary("core:gamedata/animations/binary/hermit_super_attack"),
     first_sample = 0, last_sample = 1, frames_per_sample = 5, priority = 120,
     align = "left_heel",
     events = { "key_pressed" },
@@ -97,7 +97,7 @@ sf2.moves.register {
 }
 
 local player = sf2.moves.register {
-    id = "hermit_storm_player", animation = sf2.assets.binary("animations/hermit_super_attack"),
+    id = "hermit_storm_player", animation = sf2.assets.binary("core:gamedata/animations/binary/hermit_super_attack"),
     inherit = { "1key", "BossAbility", "Controlled", "SoundStrike" },
     no_wall_repulsion = true, first_sample = 1,
     priority = 110,

@@ -22,7 +22,7 @@ local start = sf2.moves.patch {
     replace = {
         id = "widow_teleportation_start",
         expected_file = "widow_teleportation_start.bytes",
-        animation = sf2.assets.binary("animations/widow_teleportation_start"),
+        animation = sf2.assets.binary("core:gamedata/animations/binary/widow_teleportation_start"),
         inherit = { "1key", "BossAbility", "Controlled", "SoundStrike" },
         no_wall_repulsion = true, first_sample = 1, priority = 110,
         -- No rig requirement here (the ability lock only), so the left-heel default does not apply.
@@ -62,7 +62,7 @@ local finish = sf2.moves.patch {
     replace = {
         id = "widow_teleportation_end",
         expected_file = "widow_teleportation_end.bytes",
-        animation = sf2.assets.binary("animations/widow_teleportation_end"),
+        animation = sf2.assets.binary("core:gamedata/animations/binary/widow_teleportation_end"),
         inherit = { "ChangeDirection" },
         no_wall_repulsion = true, first_sample = 1, priority = 450,
         mirror = "left_heel",

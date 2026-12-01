@@ -9,9 +9,9 @@ for _, move in ipairs({ "Sphere2Player", "Sphere2Start", "Sphere2Middle", "Spher
 end
 
 local animation = {
-    player = sf2.assets.binary("animations/fireball_player"),
-    start = sf2.assets.binary("animations/fireball_start"),
-    middle = sf2.assets.binary("animations/fireball_middle"),
+    player = sf2.assets.binary("core:gamedata/animations/binary/fireball_player"),
+    start = sf2.assets.binary("core:gamedata/animations/binary/fireball_start"),
+    middle = sf2.assets.binary("core:gamedata/animations/binary/fireball_middle"),
 }
 local family = sf2.moves.register { kind = "template", id = "sphere2" }
 local moves = {}

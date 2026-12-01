@@ -5,11 +5,11 @@ local abilities = require("content.boss_abilities")
 -- Their archived attack edges live in these reviewed owner models.
 sf2.items.patch {
     item = sf2.items.get("core:items/magic/MAGIC_VERTICAL_TRIGGER"),
-    model = sf2.assets.model("models/underworld/mdl_vertical_trigger"),
+    model = sf2.assets.model("core:gamedata/models/mdl_vertical_trigger"),
 }
 sf2.items.patch {
     item = sf2.items.get("core:items/magic/SMALL_COLLISION_BOX"),
-    model = sf2.assets.model("models/underworld/mdl_small_collision_box"),
+    model = sf2.assets.model("core:gamedata/models/mdl_small_collision_box"),
 }
 
 -- The game's moves.xml already has the reviewed boss casts: the RaidCharge button on
@@ -36,7 +36,7 @@ local function wave_start(spec)
         replace = {
             id = spec.id,
             expected_file = "mass_bomb_start.bytes",
-            animation = sf2.assets.binary("animations/mass_bomb_start"),
+            animation = sf2.assets.binary("core:gamedata/animations/binary/mass_bomb_start"),
             inherit = { "MagicMissileStart", spec.template, "MagicMissile", "MissileStart", "MagicMissileFly" },
             first_sample = 2, priority = 500,
             no_wall_repulsion = true, no_interpolation_frames = true, no_magic_recharge = true,
@@ -93,7 +93,7 @@ wave_start {
 sf2.moves.patch {
     move = "PerkFearRayPlayer",
     when = { not_mod = { "Stun", abilities.ready("fear_ray") } },
-    animation = { expected = "chest_laser_ray_player.bytes", value = sf2.assets.binary("animations/chest_laser_ray_player") },
+    animation = { expected = "chest_laser_ray_player.bytes", value = sf2.assets.binary("core:gamedata/animations/binary/chest_laser_ray_player_de") },
 }
 abilities.extend_lock("fear_ray", "PerkFearRayPlayer")
 

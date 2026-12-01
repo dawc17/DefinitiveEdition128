@@ -23,7 +23,7 @@ sf2.moves.patch { move = "AbilityGateKeeperPowerField", disable = true }
 -- it spawns the surge, attached to the caster as before: they run their full length.
 local surge = sf2.moves.register {
     id = "gatekeeper_power_surge",
-    animation = sf2.assets.binary("animations/ability_power_surge"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/ability_power_surge"),
     inherit = { "MagicFireAura", "MagicMissileFly", "MagicMissile" },
     frames_per_sample = 2, first_sample = 1, priority = 500,
     no_wall_repulsion = true, no_interpolation_frames = true, no_magic_recharge = true,
@@ -49,7 +49,7 @@ local surge = sf2.moves.register {
 
 local cast = sf2.moves.register {
     id = "gatekeeper_power_field",
-    animation = sf2.assets.binary("animations/ability_gatekeeper_power_field"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/ability_gatekeeper_power_field"),
     inherit = { "1key", "BossAbility", "Controlled", "SoundStrike" },
     no_wall_repulsion = true, first_sample = 1,
     priority = 1010,
@@ -91,7 +91,7 @@ local cast = sf2.moves.register {
 -- Shocker Claws move. This reaction outranks it (500) and plays the sparks on the victim, so
 -- Static Charge's fourth hit reads as an electrocution. Same clip, timing and conditions.
 sf2.moves.register {
-    id = "electrocution_hit", animation = sf2.assets.binary("animations/hit_electrocution"),
+    id = "electrocution_hit", animation = sf2.assets.binary("core:gamedata/animations/binary/hit_electrocution"),
     inherit = { "Recoil", "Hit" },
     frames_per_sample = 2, first_sample = 3, priority = 510,
     align = "pelvis",

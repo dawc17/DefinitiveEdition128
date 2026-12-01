@@ -9,7 +9,7 @@ local chain = require("content.lightning_chain")
 -- Frames: first sample 2 with 3 frames a sample; the cast cannot be interrupted until the end
 -- of sample 39 (frame 116), as in the native move.
 return sf2.moves.register {
-    id = "lightning_chain_player", animation = sf2.assets.binary("animations/magic_death_ray_player"),
+    id = "lightning_chain_player", animation = sf2.assets.binary("core:gamedata/animations/binary/magic_death_ray_player"),
     inherit = { "1key", "BossAbility", "Controlled", "SoundStrike" },
     type = "attack",
     no_wall_repulsion = true, first_sample = 2,

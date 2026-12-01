@@ -7,7 +7,7 @@ local tracks = {
     ninja_in_the_night_old = sf2.assets.audio("audio/campaign/ninja_in_the_night_old"),
     old_sensei_old = sf2.assets.audio("audio/campaign/old_sensei_old"),
     deadly_smoke_old = sf2.assets.audio("audio/campaign/deadly_smoke_old"),
-    burning_town_old = sf2.assets.audio("audio/campaign/burning_town_old"),
+    burning_town_old = sf2.assets.audio("core:gamedata/music/burning_town_old"),
 }
 
 local battles = {

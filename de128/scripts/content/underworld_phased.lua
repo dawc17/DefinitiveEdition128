@@ -148,7 +148,7 @@ local function install(underworld, raid_charge_rule)
         id = "uw_phased_volcano", page = zone, type = "final", x = -95, y = -115,
         alias = text("alias"), title = text("title"), description = text("description"),
         icon = "vulcan_raid", preview = "preview_raid_base.vulcan_raid",
-        location = "core:locations/vulcan_raid", music = sf2.assets.audio("audio/underworld/vulcan"),
+        location = "core:locations/vulcan_raid", music = sf2.assets.audio("core:gamedata/music/the_underworld_demon"),
         power_mode = "normal",
         fights = {
             {

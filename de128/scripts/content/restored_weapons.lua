@@ -45,7 +45,7 @@ end
 -- giant_sword_* clip is Titan's scaled by 1/1.3; this is the win clip scaled the same way.
 sf2.moves.patch {
     move = "Win_GiantSword",
-    animation = { expected = "giant_sword_win_stance.bytes", value = sf2.assets.binary("animations/giant_sword_win_stance") },
+    animation = { expected = "giant_sword_win_stance.bytes", value = sf2.assets.binary("core:gamedata/animations/binary/giant_sword_win_stance_de") },
 }
 -- The game's giant_sword_super_slash and giant_sword_spinning_slash store the hand's finger
 -- macro nodes far from the hand (MacroNode6_1 up to 442 units off), so the finger drew as a long
@@ -56,6 +56,6 @@ for move, clip in pairs {
     ShopGiantSwordSuperSlash = "giant_sword_super_slash",
     GiantSwordSpinningSlash = "giant_sword_spinning_slash",
 } do
-    sf2.moves.patch { move = move, animation = { expected = clip .. ".bytes", value = sf2.assets.binary("animations/" .. clip) } }
+    sf2.moves.patch { move = move, animation = { expected = clip .. ".bytes", value = sf2.assets.binary("core:gamedata/animations/binary/" .. clip .. "_de") } }
 end
 return weapons

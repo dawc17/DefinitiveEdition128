@@ -13,7 +13,7 @@ sf2.moves.patch { move = "ButcherEarthquakeStart", disable = true }
 -- (N > 1) is game frames 3N .. 3N + 2.
 local start = sf2.moves.register {
     id = "butcher_earthquake_start",
-    animation = sf2.assets.binary("animations/butcher_super_attack_activ"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/butcher_super_attack_activ"),
     inherit = { "MagicMissileFly", "MagicMissile" },
     no_wall_repulsion = true, no_magic_recharge = true,
     first_sample = 1, priority = 500,
@@ -37,7 +37,7 @@ local start = sf2.moves.register {
 
 local player = sf2.moves.register {
     id = "butcher_earthquake_player",
-    animation = sf2.assets.binary("animations/butcher_super_attack"),
+    animation = sf2.assets.binary("core:gamedata/animations/binary/butcher_super_attack"),
     inherit = { "1key", "BossAbility", "Controlled", "SoundStrike" },
     no_wall_repulsion = true, first_sample = 1,
     priority = 110,
