@@ -72,7 +72,7 @@ local move = sf2.moves.register {
         [39] = whirl("MagicWarWhirlffectMiddle", "mgc_war_ability_middle", true, 1),
         [180] = { { stop_effect = "MagicWarWhirlffectMiddle" },
             whirl("MagicWarWhirlffectMiddle", "mgc_war_ability_end", false, 3) },
-        hit = { { stop_effect = "MagicWarWhirlffectMiddle" }, { stop_sound = "snd_blade_fury" } },
+        -- No `hit` stop: the move is uninterruptible, so a hit that lands mid-whirl (armored) must not cut the effect or sound.
         finish = { { stop_effect = "MagicWarWhirlffectMiddle" }, { stop_sound = "snd_blade_fury" } },
         strike = { sound = HITS },
     },

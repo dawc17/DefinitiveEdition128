@@ -169,7 +169,7 @@ local function clamp_strength(value)
     return math.max(0.25, math.min(8, value))
 end
 
-sf2.battles.on_prepare(function(fight)
+local function difficulty_plan(fight)
     if always_medium(fight.id) then return MAY_PLAN end
     local even = sensei_strength(fight.id)
     local tier = TIERS[sf2.saves.get(OPTION)]
@@ -198,6 +198,27 @@ sf2.battles.on_prepare(function(fight)
         plan.enemies = enemies
     end
     return plan
+end
+
+-- One on_prepare per mod: the difficulty's plan, plus the pacing perks core-perk bosses need
+-- for DE128's own ability casts (content.boss_abilities).
+local core_boss_pace_enemies = require("content.boss_abilities").core_boss_pace_enemies
+sf2.battles.on_prepare(function(fight)
+    local plan = difficulty_plan(fight)
+    local paces = core_boss_pace_enemies(fight)
+    if paces == nil then return plan end
+    local merged = {}
+    for key, value in pairs(plan or {}) do merged[key] = value end -- MAY_PLAN is shared: copy
+    local enemies = {}
+    for index, entry in pairs(merged.enemies or {}) do enemies[index] = entry end
+    for index, entry in pairs(paces) do
+        local perks = {}
+        for _, perk in ipairs(enemies[index] and enemies[index].perks or {}) do perks[#perks + 1] = perk end
+        for _, perk in ipairs(entry.perks) do perks[#perks + 1] = perk end
+        enemies[index] = { perks = perks }
+    end
+    merged.enemies = enemies
+    return merged
 end)
 
 -- The dojo's Difficulty button opens Eclipse's difficulty screen (the same one a new save

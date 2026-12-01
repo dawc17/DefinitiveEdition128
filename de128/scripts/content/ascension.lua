@@ -134,6 +134,7 @@ local function piece_slot(piece)
     local perk = sf2.perks.get("core:perks/" .. piece.perk)
     return {
         item = item,
+        pity = true,
         configure = function(context)
             return {
                 level = context.player_level,
@@ -167,7 +168,10 @@ local function lottery(step)
     orbs(0.09, 0.02, 0.03)
     coins(0.8)
     orbs(0.01, 0.02, 0.03)
-    return { type = CHEST_TYPES[tier], image = chest_pictures[tier], slots = slots }
+    -- Pity (Seby, 2026-12-01): every draw that misses the Monk piece, spins for gems included, adds 3
+    -- points to its chance in the next draw of this chest; winning it resets. Base chance: its two
+    -- slots of the 14 drawable ones, about 14%.
+    return { type = CHEST_TYPES[tier], image = chest_pictures[tier], slots = slots, pity = 3 }
 end
 
 local fight_specs = {}

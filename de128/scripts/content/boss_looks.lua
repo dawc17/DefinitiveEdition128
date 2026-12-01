@@ -22,6 +22,8 @@ local STORY_BOSSES = {
       looks = { "core:items/helm/head_mephisto" } },
     { template = "man_z7_hero_abyss", avatar = "man_hero_composite_spear", name = "NAME_ABYSS",
       looks = { "core:items/helm/head_zone7_hero2" } },
+    { template = "man_batons", avatar = "man_batons", name = "NAME_BRICK",
+      looks = { "core:items/armor/body_brick", "core:items/helm/head_brick" } },
     { template = "man_z7_hero_golem", avatar = "man_hero_power_fists", name = "NAME_GOLEM",
       looks = { "core:items/armor/body_brick" } },
     { template = "woman_z7_hero_harpy", avatar = "girl_hero_shocker_claws", name = "NAME_HARPY",
@@ -42,10 +44,14 @@ local STORY_BOSSES = {
 -- so it would mislead an opponent: campaign only.
 local CAMPAIGN_ONLY = { ["core:items/armor/body_titan"] = true }
 
+-- Gatekeeper's body is the Underworld raid boss's, not a form to collect (Seby, 2026-12-01).
+local NOT_A_LOOK = { ["core:items/armor/body_gatekeeper"] = true }
+
 -- A boss form: a core BODY_ armor or HEAD_ helm (core IDs are lower case).
 local function form(id)
     if type(id) ~= "string" then return nil end
     local lower = id:lower()
+    if NOT_A_LOOK[lower] then return nil end
     if lower:find("^core:items/armor/body_") or lower:find("^core:items/helm/head_") then return lower end
     return nil
 end
@@ -96,11 +102,11 @@ local function install(underworld)
             versus = not CAMPAIGN_ONLY[look],
         }
     end
-    -- The Eclipse Titan reward's copy of his form: owned once won, a form all the same.
-    sf2.looks.patch {
-        item = require("content.titan_reward_equipment").form, form = true,
-        portrait = "boss_titan", boss = "BOSS_TITAN", versus = false,
-    }
+    -- The Eclipse Titan reward's copies of his body and helm are gear, not looks: the core forms above
+    -- are the ones listed, with his portrait.
+    local reward = require("content.titan_reward_equipment")
+    sf2.looks.patch { item = reward.form, hidden = true }
+    sf2.looks.patch { item = reward.helm, hidden = true }
     -- Saves from before looks get the forms of the bosses already beaten.
     sf2.story.on("session", unlock_beaten)
     sf2.story.on("fight_end", function(event) if event.result == "win" then unlock_beaten() end end)

@@ -378,6 +378,18 @@ local pace_behavior = {
             fighter:set_flag(self.params.key, self.params.frames)
         end
     end,
+    -- A hit during the ability (Hermit's storm) restarts the wait, as the core perk's PostHit
+    -- trigger did: the storm only ends on a hit, often after the wait from its cast had run out.
+    on_post_hit = function(self, fighter, event)
+        local hit_set = abilities[self.params.key].hit_set
+        if event.target ~= "self" or next(hit_set) == nil then return end
+        local snapshot = fighter:snapshot()
+        local animation = snapshot and snapshot.self and snapshot.self.animation
+        if animation and hit_set[animation.name] then
+            fighter:clear_flag(self.params.key)
+            fighter:set_flag(self.params.key, self.params.frames)
+        end
+    end,
 }
 
 local pace_perks = {}
@@ -420,6 +432,51 @@ end
 local function pace_perk_for(tactic)
     local spec = tactic_paces[tactic]
     return spec and pace_perk(spec.key, spec.initial, spec.frames, spec.moves) or nil
+end
+
+-- Bosses on a core tactic (the story's Hermit, Butcher...) cast DE128's own moves, which their
+-- core perk's native recharge triggers never see (those name the disabled native casts), so after
+-- the round's opening wait they could cast again at once (Seby 2026-11-30: Hermit's storm). Each
+-- fight gives such a boss a pacing perk at the core perk's own recharge length, unless a DE128
+-- tactic already paces it (content.difficulty's on_prepare adds them: one handler per mod).
+-- Registered now: perks cannot be registered while a fight prepares.
+local core_boss_casts = {
+    hermit_storm = { "de128:moves/hermit_storm_player" },
+    earthquake = { "de128:moves/butcher_earthquake_player" },
+    war_whirl = { "de128:moves/war_whirl_player" },
+    power_field = { "de128:moves/gatekeeper_power_field" },
+    grasp_of_darkness = { "de128:moves/blackness_grasp_player" },
+}
+local core_boss_paces = {}
+for _, key in ipairs(order) do
+    if core_boss_casts[key] then
+        core_boss_paces[#core_boss_paces + 1] = { core = ("core:perks/" .. abilities[key].core):lower(),
+            perk = pace_perk(key, 0, abilities[key].frames, core_boss_casts[key]) }
+    end
+end
+
+-- on_prepare's enemies table for these bosses, or nil.
+local function core_boss_pace_enemies(fight)
+    if fight.preview or fight.mode == "dojo" then return nil end
+    local enemies
+    for _, enemy in ipairs(fight.enemies) do
+        local owned, paced_already = {}, false
+        for _, perk in ipairs(enemy.perks) do
+            owned[perk:lower()] = true
+            if perk:find(":perks/boss_pace_", 1, true) then paced_already = true end
+        end
+        if not paced_already then
+            local add = {}
+            for _, row in ipairs(core_boss_paces) do
+                if owned[row.core] then add[#add + 1] = row.perk end
+            end
+            if #add > 0 then
+                enemies = enemies or {}
+                enemies[enemy.index] = { perks = add }
+            end
+        end
+    end
+    return enemies
 end
 
 -- Bosses show the same icons as the player's enchantments: Seby's ability icons
@@ -505,4 +562,5 @@ return {
     extend_lock = extend_lock,
     pace = pace,
     pace_perk_for = pace_perk_for,
+    core_boss_pace_enemies = core_boss_pace_enemies,
 }

@@ -66,6 +66,13 @@ RULES.gale = { art = "orange", state = function() return { turn = -1, direction 
             st.warned = true
             fighter:show_status_icon("uw_gale", ICON.gale, GALE_WARNING)
         end
+        -- Hoaxen's tentacles strike where the pair stood when they began and drag the victim to his pivot
+        -- (HoaxenSpikeStrikePlayer, HoaxenPierceHit): shoving either body under them broke the strike
+        -- (Seby, 2026-12-01), so the wind rests while one plays.
+        local now = fighter:snapshot()
+        for _, who in ipairs({ now and now.self, now and now.opponent }) do
+            if who and who.animation and who.animation.name:find("Hoaxen", 1, true) then return end
+        end
         local push = st.direction * GALE_PUSH * tick.delta_frames
         fighter:move_by(push, 0)
         if fighter.opponent then fighter.opponent:move_by(push, 0) end
@@ -296,13 +303,21 @@ RULES.tricksters_hex = { art = "blue", round = true,
 -- After a throw the ranged button rests 8 s; after a spell, magic is locked for 10 s. The player's
 -- ranged and magic moves are told apart by name (Ranged*, Magic*).
 local RANGED_REST, MAGIC_REST = 480, 600
+-- Spells whose move is not named Magic* (moves.xml: MagicPlayer template with a Magic item); without
+-- them only a part of the spells locked magic (Seby, 2026-12-01).
+local SPELL_MOVES = {}
+for _, spell in ipairs({ "FireballPlayer", "MassBombPlayer", "LightningArrowPlayer", "IcePinsPlayer", "FirePillarPlayer",
+    "WaterBallPlayer", "RootStunPlayer", "FireSplashPlayer", "MindThrowPlayer", "SunBallPlayer", "FlowerRootStunPlayer",
+    "MushroomPlayer", "WaterWavePlayer", "GroundPunchPlayer", "EarthStrikePlayer", "PrinceMagicPlayer", "TenebrisMagicPlayer" }) do
+    SPELL_MOVES[spell] = true
+end
 RULES.slow_hands = { art = "blue", round = true, state = function() return { magic_until = -1 } end, player = {
     on_animation_start = function(st, fighter, event)
         if event.target ~= "self" then return end
         local name = event.animation_name or ""
         if name:sub(1, 6) == "Ranged" then
             fighter:set_button_cooldown("ranged", RANGED_REST)
-        elseif name:sub(1, 5) == "Magic" then
+        elseif name:sub(1, 5) == "Magic" or SPELL_MOVES[name] then
             if st.magic_until < 0 then fighter:set_control_blocked("magic", true) end
             st.magic_until = frame(fighter) + MAGIC_REST
         end

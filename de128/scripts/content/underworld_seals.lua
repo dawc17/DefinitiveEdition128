@@ -1005,11 +1005,10 @@ local function menu(battle)
         return nil
     end
 end
-
--- After registration: save each sealed fight's progress once its result arrives. Bosses with no
+-- After registration: save each sealed fight's progress once its result arrives. (The pre-fight menu is
+-- shown by content.underworld_story's before_fight step.)
 -- story of their own (content.underworld_story_data) get their pre-fight menu here.
 local function install(underworld)
-    local stories = require("content.underworld_story_data").bosses
     local by_fight = {}
     for battle, boss in pairs(BOSSES) do
         local fight = assert(underworld.by_battle[battle] and underworld.by_battle[battle]["1"],
@@ -1017,7 +1016,7 @@ local function install(underworld)
         by_fight[fight.id] = boss
         boss.fight = fight.id
         boss.handle = fight.handle
-        if not stories[battle] then sf2.story.before_fight(fight.handle, menu(battle)) end
+        -- Its before_fight step is content.underworld_story's (the level gate comes first, then menu()).
     end
     sf2.story.on("battle_result", function(event)
         local boss = by_fight[event.fight]

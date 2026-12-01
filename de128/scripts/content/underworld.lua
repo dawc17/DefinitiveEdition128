@@ -206,6 +206,10 @@ local function install(raid_charge_rule)
     local by_template = {}
     -- by_battle[archive battle][archive fight] = { handle, id } for story hooks.
     local by_battle = {}
+    -- The level a boss asks for (its screen shows it too): the archive's, except the last three
+    -- bosses, who are open one level sooner (Seby, 2026-12-01). Power-mode rows share their boss's.
+    local levels = {}
+    local OPEN_SOONER = { BOSS_12 = 49, BOSS_13 = 50, BOSS_14 = 51 }
     -- The orbs each Power Mode twin's fights paid, by normal battle, fight and reward slot.
     local orbs = {}
     for _, zone_spec in ipairs(data.zones) do
@@ -244,9 +248,11 @@ local function install(raid_charge_rule)
                         pressed = sf2.assets.sprite("sprites/underworld/" .. spec.icon_atlas:lower() .. "_pressed"),
                     }
                 end
+                local level = OPEN_SOONER[spec.name:gsub("_HARDMODE$", "")] or spec.description_level
+                levels[spec.name] = level
                 local description = nil
                 if spec.description then
-                    description = text.key(spec.description) .. (spec.description_level and ("{" .. spec.description_level .. "}") or "")
+                    description = text.key(spec.description) .. (level and ("{" .. level .. "}") or "")
                 end
                 local place = spec
                 if tier == 8 then
@@ -340,7 +346,7 @@ local function install(raid_charge_rule)
         end
     end
     return { zones = zones, battles = battles, fights = fights, templates = templates, by_battle = by_battle,
-        warriors_by_template = by_template, avatar = avatar }
+        warriors_by_template = by_template, avatar = avatar, levels = levels }
 end
 
 return { install = install }

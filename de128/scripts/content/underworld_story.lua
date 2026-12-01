@@ -95,6 +95,43 @@ local function install(underworld)
     local results = {}
     -- The first-visit guide's own fight request is under way (see try_guide below).
     local guide_launched = false
+
+    -- A boss's level (content.underworld): below it, the character who fronts his raid turns the
+    -- player away instead of the fight starting (Seby, 2026-12-01). One text per level, as the
+    -- words keep {0} for a number.
+    local refusals = {}
+    for _, level in pairs(underworld.levels) do
+        if not refusals[level] then refusals[level] = words.fill("uw_level_refuse_" .. level, "de128.uw_level.refuse", level) end
+    end
+    local function refuses(request, boss)
+        local level = underworld.levels[boss]
+        if not level or sf2.profile.level() >= level then return false end
+        -- Who fronts the raid: the first character of its entry story (Sensei, Cypher...), Sensei if
+        -- it has none.
+        local front = { title = "characterSensei", portrait = "character_sensei" }
+        for _, card in ipairs(story.bosses[boss] and story.bosses[boss].enter or {}) do
+            if card.title and card.portrait and card.portrait:find("^character_") then front = card break end
+        end
+        local function cancel() sf2.story.cancel_fight(request) end
+        local opened = sf2.story.play_sequence {
+            steps = { { dialog = { title = text[front.title], portrait = portrait(front.portrait), mirrored = front.mirrored == true,
+                lines = { { text = refusals[level] } }, button = text.OK } } },
+            on_complete = cancel, on_cancel = cancel,
+        }
+        if not opened then cancel() end
+        return true
+    end
+    -- Bosses with no entry story of their own: the gate, then the sealed pre-fight menu if they have one.
+    for battle, fights in pairs(underworld.by_battle) do
+        if fights["1"] and not story.bosses[battle] then
+            local sealed = seals.menu(battle)
+            sf2.story.before_fight(fights["1"].handle, function(request)
+                if refuses(request, battle) then return nil end
+                if sealed then return sealed(request) end
+                return true
+            end)
+        end
+    end
     for boss, sequences in pairs(story.bosses) do
         local fights = underworld.by_battle[boss]
         assert(fights and fights["1"], "Missing Underworld story fight " .. boss .. "|1")
@@ -105,6 +142,7 @@ local function install(underworld)
         local sealed = seals.menu(boss)
         -- RaidEnter<Boss>: once per profile, the exact entry is held until the Fight button.
         sf2.story.before_fight(fights["1"].handle, function(request)
+            if refuses(request, boss) then return nil end
             if has("entered", key) then
                 if sealed then return sealed(request) end
                 return true
