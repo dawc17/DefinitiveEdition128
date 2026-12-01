@@ -93,9 +93,5 @@ require("content.forge_choice").install(underworld)
 -- Ascension (Act 2's Challenge 2): the Puppeteer's ticketed five-fight Monk set event, restored
 -- from Marmalade SF2 1.9.38. Needs Eclipse's lottery, resistance and entry_per = "run" API.
 require("content.ascension")
--- The Nettspend Pantheon: a secret story boss (five bodyguards, then Czapla) on a page
--- reached by swiping left past Act 1 through an empty void, every fight tuned like a
--- Challenger duel (sharing the story's RaidCharge rule). Needs Eclipse's secret map pages.
-require("content.pantheon").install(raid_charge)
 
 sf2.log.info("DE128 " .. sf2.mod.version .. " registered.")
