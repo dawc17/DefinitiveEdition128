@@ -141,7 +141,8 @@ local function install(raid_charge_rule)
             perks = { { perk = sf2.perks.get("core:perks/" .. c.perk), aspect = 100000 } },
         }
         -- DropWeapon_<Name>: the first win grants the weapon at the player's level with
-        -- the archived enchantment. Native ownership filtering skips an owned weapon.
+        -- the archived enchantment, whose power follows the player's level on the forge's aspect
+        -- scale as they level (Seby, note 77). Native ownership filtering skips an owned weapon.
         local weapon = sf2.items.get("core:items/weapon/" .. c.weapon)
         -- Off sale, and listed in the shop once owned whatever its shop group.
         if c.listed_once_owned then sf2.items.patch { item = weapon, visibility = "force_hidden" } end
@@ -155,7 +156,7 @@ local function install(raid_charge_rule)
                     return {
                         level = context.player_level,
                         enchantments = { {
-                            perk = grant_perk, aspect = 3639 / 100 * context.player_level + 60,
+                            perk = grant_perk, aspect = "level",
                             chance = grant.chance, frames = grant.frames, parameters = grant.parameters,
                         } },
                     }

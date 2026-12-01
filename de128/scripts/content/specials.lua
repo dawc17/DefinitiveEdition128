@@ -10,4 +10,5 @@ return {
     assistants = require("content.special_assistants"),
     lightning_chain = require("content.special_lightning_chain"),
     wasp_fly = require("content.special_wasp_fly"),
+    hermit_storm = require("content.special_hermit_storm"),
 }
