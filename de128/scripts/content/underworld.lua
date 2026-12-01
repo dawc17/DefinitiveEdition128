@@ -233,6 +233,13 @@ local function install(raid_charge_rule)
     -- bosses, who are open one level sooner (Seby, 2026-12-01). Power-mode rows share their boss's.
     local levels = {}
     local OPEN_SOONER = { BOSS_12 = 49, BOSS_13 = 50, BOSS_14 = 51 }
+    local function scaled_power(attributes, scale)
+        if not scale or not attributes or not attributes.WarriorPower then return attributes end
+        local copy = {}
+        for key, value in pairs(attributes) do copy[key] = value end
+        copy.WarriorPower = math.floor(attributes.WarriorPower * scale + 0.5)
+        return copy
+    end
     -- The orbs each Power Mode twin's fights paid, by normal battle, fight and reward slot.
     local orbs = {}
     for _, zone_spec in ipairs(data.zones) do
@@ -273,6 +280,9 @@ local function install(raid_charge_rule)
                 end
                 local level = OPEN_SOONER[spec.name:gsub("_HARDMODE$", "")] or spec.description_level
                 levels[spec.name] = level
+                -- A boss open sooner fights at that level's power: WarriorPower scales by the level
+                -- ratio, health bars stay (Seby, note 73).
+                local power_scale = spec.description_level and level ~= spec.description_level and level / spec.description_level or nil
                 local description = nil
                 if spec.description then
                     description = text.key(spec.description) .. (level and ("{" .. level .. "}") or "")
@@ -320,7 +330,7 @@ local function install(raid_charge_rule)
                         local opponent_id = prefix .. "_w" .. index
                         opponents[index] = {
                             id = opponent_id, fighter = template(w.template), tactic = tactic,
-                            avatar = avatar(w.avatar), health_bars = w.health_bars, attributes = w.attributes,
+                            avatar = avatar(w.avatar), health_bars = w.health_bars, attributes = scaled_power(w.attributes, power_scale),
                             attribute_alignments = w.alignments, perks = perks,
                             items = item_list(w.items), skeleton = w.skeleton,
                         }
