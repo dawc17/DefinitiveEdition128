@@ -8,9 +8,9 @@ local words = require("content.text")
 -- (tester request, 2026-11-24).
 local se_locations = sf2.settings.toggle {
     id = "se_locations",
-    label = words.read("de128.se_locations.label"),
-    description = words.read("de128.se_locations.description"),
-    group = "Visuals",
+    label = words.get("de128.se_locations.label"),
+    description = words.get("de128.se_locations.description"),
+    group = words.get("de128.settings_group.visuals"),
     default = false,
 }
 

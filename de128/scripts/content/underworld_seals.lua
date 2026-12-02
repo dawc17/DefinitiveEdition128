@@ -150,30 +150,29 @@ local RESUME_SOUND = "snd_raid_fight_ready"
 -- Difficulties where a loss sends the boss back one seal.
 local GO_BACK = { hard = true, very_hard = true }
 
--- Words from Eclipse's English text (de128.uw_seals.*), read once while loading.
-local function say(key) return words.read("de128.uw_seals." .. key) end
-local TEXT = {}
-for _, key in ipairs({ "hud.prepare", "prepare.title", "prepare.subtitle", "prepare.hint", "prepare.momentum",
-    "menu.subtitle", "menu.momentum", "results.won", "results.lost", "results.won_subtitle",
-    "results.lost_kept", "results.lost_back", "results.won_note", "results.momentum" }) do
-    TEXT[key] = say(key)
+-- Words from Eclipse's text (de128.uw_seals.*), keys checked while loading, read in the
+-- player's language whenever a field is used.
+local function keyed(prefix, keys)
+    local fields = {}
+    for _, key in ipairs(keys) do fields[key] = prefix .. key end
+    return words.live(fields)
 end
-local META = {}
-for _, key in ipairs({ "menu.new_stamp", "menu.codex_title", "menu.codex_count", "menu.codex_hint", "menu.share",
+local TEXT = keyed("de128.uw_seals.", { "hud.prepare", "prepare.title", "prepare.subtitle", "prepare.hint", "prepare.momentum",
+    "menu.subtitle", "menu.momentum", "results.won", "results.lost", "results.won_subtitle",
+    "results.lost_kept", "results.lost_back", "results.won_note", "results.momentum" })
+local META = keyed("de128.uw_meta.", { "menu.new_stamp", "menu.codex_title", "menu.codex_count", "menu.codex_hint", "menu.share",
     "menu.no_omens", "menu.brewed", "menu.short", "menu.full", "menu.rerolled",
     "menu.rate", "menu.reroll_confirm", "menu.brew_confirm", "menu.label_pacts", "menu.label_elixirs",
     "menu.momentum_info", "menu.pact_title", "menu.pact_info", "menu.wins_title", "menu.wins_info", "menu.shard_info",
     "menu.pact_choice_info", "menu.pact_choice_taken", "menu.pacts_intro", "pause.pacts", "pause.pact",
-    "results.codex", "results.codex_new", "results.bonus_pact" }) do
-    META[key] = words.read("de128.uw_meta." .. key)
-end
+    "results.codex", "results.codex_new", "results.bonus_pact" })
 -- The first-visit guide's steps, in the order it walks the challenge screen: the Eclipse part each
 -- frames (sf2.ui.challenge `guide`) and its words, de128.uw_meta.guide.<part>.title/.text.
 local GUIDE_PARTS = { "portrait", "stages", "tally", "stakes", "choices", "items", "pouch", "actions", "loadouts", "buttons" }
 local GUIDE_TEXT = {}
 for _, part in ipairs(GUIDE_PARTS) do
-    GUIDE_TEXT[part] = { title = words.read("de128.uw_meta.guide." .. part .. ".title"),
-        text = words.read("de128.uw_meta.guide." .. part .. ".text") }
+    GUIDE_TEXT[part] = words.live { title = "de128.uw_meta.guide." .. part .. ".title",
+        text = "de128.uw_meta.guide." .. part .. ".text" }
 end
 
 -- "{0}", "{1}" ... in a text, filled in order.
@@ -204,13 +203,13 @@ local SHOWN = {}
 for _, name in ipairs(ORDER) do
     local rule = RULES[name]
     local hint = rule.hint or rule.rule or "de128.uw_seals.hint." .. name
-    SHOWN[name] = { name = name, phase = PHASES[name], title = say("rule." .. name), hint = words.read(hint),
-        description = words.get(hint), sprites = sprites(rule.art), art = rule.art }
+    SHOWN[name] = words.live({ title = "de128.uw_seals.rule." .. name, hint = hint },
+        { name = name, phase = PHASES[name], description = words.get(hint), sprites = sprites(rule.art), art = rule.art })
 end
 
 for battle, boss in pairs(BOSSES) do
     boss.key = battle:lower()
-    boss.name = words.read(boss.title)
+    words.live({ name = boss.title }, boss)
     boss.picture = sf2.assets.sprite("core:ui/users/" .. boss.portrait)
     boss.glow_rgb = { tonumber(boss.glow:sub(2, 3), 16), tonumber(boss.glow:sub(4, 5), 16), tonumber(boss.glow:sub(6, 7), 16) }
     local seals, marks, top, used = {}, {}, boss.bars, 0

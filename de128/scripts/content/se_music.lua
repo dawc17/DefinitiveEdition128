@@ -7,9 +7,9 @@ local words = require("content.text")
 -- campaign music (content.campaign_music) keep that music. The dojo theme has its own choice below.
 local se_music = sf2.settings.toggle {
     id = "se_music",
-    label = words.read("de128.se_music.label"),
-    description = words.read("de128.se_music.description"),
-    group = "Audio",
+    label = words.get("de128.se_music.label"),
+    description = words.get("de128.se_music.description"),
+    group = words.get("de128.settings_group.audio"),
     default = false,
 }
 
@@ -44,21 +44,21 @@ local themes = {
 }
 
 local choices = {
-    { id = "normal", label = words.read("de128.dojo_theme.normal") },
+    { id = "normal", label = words.get("de128.dojo_theme.normal") },
 }
 for _, theme in ipairs(themes) do
     choices[#choices + 1] = {
         id = theme.id,
-        label = words.read("de128.dojo_theme." .. theme.id),
+        label = words.get("de128.dojo_theme." .. theme.id),
         from_switch = theme.from_switch,
     }
 end
 
 local dojo_theme = sf2.settings.choice {
     id = "dojo_theme",
-    label = words.read("de128.dojo_theme.label"),
-    description = words.read("de128.dojo_theme.description"),
-    group = "Audio",
+    label = words.get("de128.dojo_theme.label"),
+    description = words.get("de128.dojo_theme.description"),
+    group = words.get("de128.settings_group.audio"),
     choices = choices,
     default = "normal",
 }

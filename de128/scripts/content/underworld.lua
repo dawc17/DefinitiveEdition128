@@ -263,8 +263,7 @@ local function install(raid_charge_rule)
         local zone = sf2.map.register { id = zone_id, art = art, underworld = true }
         -- The map footer names a page by the text registered as zones/<page id>: the game's
         -- own raid tier name (ZONE_RAID, ZONE_RAID1 ...).
-        sf2.text.register { id = "zones/" .. zone_id, language = "eng",
-            value = words.read(tier == 1 and "ZONE_RAID" or "ZONE_RAID" .. (tier - 1)) }
+        words.own("zones/" .. zone_id, tier == 1 and "ZONE_RAID" or "ZONE_RAID" .. (tier - 1))
         zones[tier] = zone
         for _, spec in ipairs(zone_spec.battles) do
             if spec.power_mode ~= "power" then

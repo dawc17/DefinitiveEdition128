@@ -252,10 +252,9 @@ end
 local TITLE, MESSAGE = key("tutorial_ascention_intro_title"), key("dlgAlertTitle")
 local MORE, OK, TAKE = key("dlgStoryBtnMore"), key("dlgStoryBtnOk"), key("dlgStoryBtnTake")
 -- "Acquired {image0} {1}." with the ticket picture as the dialog's portrait.
-local acquired = sf2.text.register {
-    id = "ascension.tickets_acquired", language = "eng",
-    value = (words.read("tutorial_ascension_intro2_2"):gsub("{0}%s*", ""):gsub("{1}", tostring(ENTRY_TICKETS))),
-}
+local acquired = words.own("ascension.tickets_acquired", "tutorial_ascension_intro2_2", function(line)
+    return (line:gsub("{0}%s*", ""):gsub("{1}", tostring(ENTRY_TICKETS)))
+end)
 
 local function card(line, button, title, portrait)
     return { dialog = { title = title or TITLE, portrait = portrait or puppeteer,

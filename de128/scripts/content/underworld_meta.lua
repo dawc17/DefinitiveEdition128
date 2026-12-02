@@ -34,10 +34,11 @@ for _, art in ipairs(ARTS) do
     pictures.codex[art] = sf2.assets.sprite("sprites/underworld_meta/codex_" .. art)
 end
 
-local shards, shard_names = {}, {}
+local shards, shard_keys = {}, {}
+for _, art in ipairs(ARTS) do shard_keys[art] = "de128.uw_meta.shard." .. art .. ".name" end
+local shard_names = words.live(shard_keys)
 for _, art in ipairs(ARTS) do
     local key = "de128.uw_meta.shard." .. art
-    shard_names[art] = words.read(key .. ".name")
     shards[art] = sf2.items.register {
         category = "consumable", id = "seal_shard_" .. art,
         display_name = words.own("item.seal_shard_" .. art, key .. ".name"),
