@@ -5,18 +5,19 @@ local words = require("content.text")
 -- without this file. The dojo's Difficulty button changes or locks it later.
 local OPTION = "difficulty"
 
--- Their words are in Eclipse's English text under de128.difficulty.<id>.
+-- Their words are in Eclipse's text under de128.difficulty.<id>, as text handles so the title
+-- screen shows them in the player's language.
 local CHOICES = {}
 for i, id in ipairs({ "easy", "medium", "hard", "very_hard" }) do
     local key = "de128.difficulty." .. id
-    CHOICES[i] = { id = id, title = words.read(key .. ".title"), subtitle = words.read(key .. ".subtitle"),
-        description = words.read(key .. ".description") }
+    CHOICES[i] = { id = id, title = words.get(key .. ".title"), subtitle = words.get(key .. ".subtitle"),
+        description = words.get(key .. ".description") }
 end
 
 sf2.saves.option {
     id = OPTION,
-    title = words.read("de128.difficulty.title"),
-    description = words.read("de128.difficulty.description"),
+    title = words.get("de128.difficulty.title"),
+    description = words.get("de128.difficulty.description"),
     default = "medium",
     lockable = true,
     choices = CHOICES,

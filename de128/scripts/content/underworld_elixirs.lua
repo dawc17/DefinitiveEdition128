@@ -39,9 +39,8 @@ local SECONDS = 10
 local candidates = {}
 for index, elixir in ipairs(ELIXIRS) do
     local key = "de128.uw_seals.elixir." .. elixir.text
-    elixir.name = words.read(key .. ".name")
-    -- One line for the game's Prepare screen.
-    elixir.short = words.read(key .. ".short")
+    -- name, and short (one line for the game's Prepare screen), in the player's language.
+    words.live({ name = key .. ".name", short = key .. ".short" }, elixir)
     elixir.icon = sf2.assets.sprite("sprites/elixirs/" .. elixir.id)
     elixir.status_icon = sf2.assets.sprite("core:ui/skills/" .. elixir.status)
     elixir.item = sf2.items.register {

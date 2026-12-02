@@ -19,16 +19,20 @@ end
 -- beaten (quests Zone7FightWithMay and Zone7FightWithMay_EclipseMode), and only then to Titan,
 -- who keeps the battle's own picture. May's panel is titled Justice and reads "Justice accepted
 -- your challenge."
-local JUSTICE = words.read("de128.battle_previews.may_challenger")
-local MAY = { preview = "preview_fights.may", challenger = JUSTICE, title = JUSTICE }
+-- A panel is built when shown, so its name is in the player's language.
+local function panel(preview, key)
+    local text = words.get(key)
+    return function()
+        local name = sf2.text.read(text)
+        return { preview = preview, challenger = name, title = name }
+    end
+end
+local MAY = panel("preview_fights.may", "de128.battle_previews.may_challenger")
 -- Fights 1-5 are the bodyguards in the battle's order (stages.xml C3_BOSS_TITAN and its
 -- twin): each shows Seby's own picture (2026-11-22) and is titled with the bodyguard's name.
 local BODYGUARDS = {}
 for index, key in ipairs({ "assassin", "master", "guru", "corsair", "emperor" }) do
-    local name = words.read("de128.battle_previews." .. key)
-    BODYGUARDS[index] = {
-        preview = sf2.assets.sprite("sprites/titan_bodyguards/preview_" .. key), challenger = name, title = name,
-    }
+    BODYGUARDS[index] = panel(sf2.assets.sprite("sprites/titan_bodyguards/preview_" .. key), "de128.battle_previews." .. key)
 end
 
 -- Act 3's Sensei battle fights in the village, which the Special Edition locations switch swaps
@@ -56,13 +60,13 @@ sf2.battles.on_preview(function(battle)
     if challenger then return sf2.settings.get(se_locations) and challenger or nil end
     local titan = TITAN[battle.id]
     if titan == nil or battle.fight == nil then return nil end
-    if battle.index >= 1 and battle.index <= 5 then return BODYGUARDS[battle.index] end
+    if battle.index >= 1 and battle.index <= 5 then return BODYGUARDS[battle.index]() end
     -- The story fight meets May once; the Eclipse twin meets her before every Titan win, as the
     -- game's quest sends the player (Zone7FightWithMay_EclipseMode): until her wins pass Titan's,
     -- or she was beaten since Titan's last Eclipse win (EclipseMayBeaten, Eclipse's fix for saves
     -- whose counts drifted and sent the player back to May forever).
     local titan_wins = titan.replayable and sf2.profile.fight(battle.fight).wins or 0
     if titan.replayable and sf2.story.variable("EclipseMayBeaten") == "1" then return nil end
-    if sf2.profile.fight(titan.may).wins <= titan_wins then return MAY end
+    if sf2.profile.fight(titan.may).wins <= titan_wins then return MAY() end
     return nil
 end)

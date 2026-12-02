@@ -6,8 +6,8 @@ local words = require("content.text")
 -- needs no audio files of its own. The swap follows the switch live, with no restart.
 local old_knives = sf2.settings.toggle {
     id = "old_knife_sounds",
-    label = words.read("de128.old_knife_sounds.label"),
-    description = words.read("de128.old_knife_sounds.description"),
+    label = words.get("de128.old_knife_sounds.label"),
+    description = words.get("de128.old_knife_sounds.description"),
     group = "Audio",
     default = false,
 }
