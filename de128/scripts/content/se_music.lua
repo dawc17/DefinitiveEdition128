@@ -9,7 +9,7 @@ local se_music = sf2.settings.toggle {
     id = "se_music",
     label = words.get("de128.se_music.label"),
     description = words.get("de128.se_music.description"),
-    group = "Audio",
+    group = words.get("de128.settings_group.audio"),
     default = false,
 }
 
@@ -58,7 +58,7 @@ local dojo_theme = sf2.settings.choice {
     id = "dojo_theme",
     label = words.get("de128.dojo_theme.label"),
     description = words.get("de128.dojo_theme.description"),
-    group = "Audio",
+    group = words.get("de128.settings_group.audio"),
     choices = choices,
     default = "normal",
 }

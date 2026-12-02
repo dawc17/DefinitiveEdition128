@@ -10,7 +10,7 @@ local se_locations = sf2.settings.toggle {
     id = "se_locations",
     label = words.get("de128.se_locations.label"),
     description = words.get("de128.se_locations.description"),
-    group = "Visuals",
+    group = words.get("de128.settings_group.visuals"),
     default = false,
 }
 

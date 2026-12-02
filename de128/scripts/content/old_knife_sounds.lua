@@ -8,7 +8,7 @@ local old_knives = sf2.settings.toggle {
     id = "old_knife_sounds",
     label = words.get("de128.old_knife_sounds.label"),
     description = words.get("de128.old_knife_sounds.description"),
-    group = "Audio",
+    group = words.get("de128.settings_group.audio"),
     default = false,
 }
 
