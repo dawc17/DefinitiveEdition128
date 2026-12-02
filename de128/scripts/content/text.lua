@@ -21,15 +21,28 @@ function text.read(key)
     return sf2.text.read(text.get(key))
 end
 
--- A table whose fields read their words when used: fields maps a field name to a key, checked
--- while loading. Other fields of `base` stay plain values.
+-- Tables whose fields hold words (text.live), rewritten in the player's language by refresh.
+-- (Mod Lua has no metatables, so the words are plain fields.)
+local live = {}
+
+-- Fills `base` (or a new table) with words: fields maps a field name to a key, checked while
+-- loading. Other fields of `base` stay as they are. text.refresh keeps them in the player's language.
 function text.live(fields, base)
-    local handles = {}
-    for field, key in pairs(fields) do handles[field] = text.get(key) end
-    return setmetatable(base or {}, { __index = function(_, field)
-        local handle = handles[field]
-        return handle and sf2.text.read(handle) or nil
-    end })
+    local entry = { base = base or {}, handles = {} }
+    for field, key in pairs(fields) do
+        entry.handles[field] = text.get(key)
+        entry.base[field] = sf2.text.read(entry.handles[field])
+    end
+    live[#live + 1] = entry
+    return entry.base
+end
+
+-- Rewrites every text.live field in the current language. Call it before building a screen:
+-- the player can change the language after mods load.
+function text.refresh()
+    for _, entry in ipairs(live) do
+        for field, handle in pairs(entry.handles) do entry.base[field] = sf2.text.read(handle) end
+    end
 end
 
 -- Registers a copy of a game text under the mod's own id in every language the game offers.

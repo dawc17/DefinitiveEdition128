@@ -39,6 +39,7 @@ local function close_hud()
 end
 
 local function open_hud(seal)
+    words.refresh()
     close_hud()
     local phase = PHASES[seal + 1]
     hud = sf2.ui.open { id = "phased_volcano", mount = "hud",

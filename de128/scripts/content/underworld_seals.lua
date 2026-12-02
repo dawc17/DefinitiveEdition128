@@ -332,6 +332,7 @@ end
 -- Prepare: the game's Prepare screen; the fight pauses under it. Opening it resets Momentum.
 -- Healing lands just after the fight resumes; the timed elixirs when the next seal begins.
 local function open_prepare()
+    words.refresh()
     if not run or not run.hold_until or (prepare and sf2.ui.is_open(prepare)) then return end
     run.streak = 0
     run.bonus = 0
@@ -359,6 +360,7 @@ end
 
 -- During the intermission only: a small Prepare button under the health bars and the time left.
 local function open_intermission()
+    words.refresh()
     close_view(intermission)
     intermission = sf2.ui.open {
         id = "uw_seals_intermission", mount = "hud", placement = { anchor = "top", x = 0, y = 150 },
@@ -379,6 +381,7 @@ end
 -- The pause screen lists the pacts while they are on (fighter:set_pause_notes): their share of
 -- the rewards, then each pact's seal, name and hint under the seal's own rule.
 local function rule_phase(fighter, shown, pacts)
+    words.refresh()
     own_rules.active = shown and own_rules.rules[shown.name] and shown.name or nil
     own_rules.pacts = pacts and run.pacts or nil
     fighter:set_phase(shown and shown.phase or RULELESS)
@@ -518,6 +521,7 @@ local fresh_codex = {}
 local continue_fight = nil
 
 local function show_results(boss, ended)
+    words.refresh()
     local rules, seal, won = ended.rules, ended.seal, ended.won
     local first = ended.first or 1
     local stages = {}
@@ -909,6 +913,7 @@ local function guide_steps()
 end
 
 local function open_menu(boss, request)
+    words.refresh()
     local plan = plan_for(boss)
     codex_page.open, codex_page.selected = false, nil
     local content = menu_content(boss)
