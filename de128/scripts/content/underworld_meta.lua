@@ -72,8 +72,17 @@ local CODEX = {
     "no_jumps", "no_kicks", "overcharge", "patience", "relentless", "slow_hands", "thorny_walls",
     "tricksters_hex", "undertow", "unflinching", "vanishing", "vengeance", "withering",
 }
-local PLACE = {}
-for index, name in ipairs(CODEX) do PLACE[name] = index end
+-- Rules taken out of the game keep their place (their bit), but count for nothing: a saved
+-- codex drops them and the codex page no longer shows them. Gale: Seby, 2026-12-02 (its push
+-- broke Hoaxen's tentacles and the Composite Sword).
+local RETIRED = { gale = true }
+local PLACE, SHOWN = {}, {}
+for index, name in ipairs(CODEX) do
+    if not RETIRED[name] then
+        PLACE[name] = index
+        SHOWN[#SHOWN + 1] = name
+    end
+end
 local DIGITS = math.ceil(#CODEX / 4)
 
 -- Saved codex and best pact ----------------------------------------------------------------------
@@ -90,7 +99,7 @@ local function decode(hex)
         local value = tonumber(hex:sub(digit, digit), 16) or 0
         for bit = 0, 3 do
             local place = (digit - 1) * 4 + bit + 1
-            if value % 2 == 1 and CODEX[place] then set[CODEX[place]] = true end
+            if value % 2 == 1 and PLACE[CODEX[place]] then set[CODEX[place]] = true end
             value = math.floor(value / 2)
         end
     end
@@ -115,7 +124,7 @@ local function save(key, set, pact)
     sf2.state.set { [FIELD] = value .. key .. "=" .. encode(set) .. ":" .. pact .. "," }
 end
 
-local M = { shards = shards, shard_names = shard_names, arts = ARTS, ink = INK, pictures = pictures, omen = omen, codex_size = #CODEX, codex_order = CODEX }
+local M = { shards = shards, shard_names = shard_names, arts = ARTS, ink = INK, pictures = pictures, omen = omen, codex_size = #SHOWN, codex_order = SHOWN }
 
 function M.codex(key) return decode((entry(key))) end
 function M.in_codex(name) return PLACE[name] ~= nil end

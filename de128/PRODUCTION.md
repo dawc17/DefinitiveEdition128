@@ -1,5 +1,7 @@
 # DE128 production record
 
+Gale seal removed (0.85.0). Seby: the wind rule's push broke Hoaxen's tentacles and the Composite Sword, so the Gale seal is out of the Underworld (content.underworld_seal_rules) and the codex. Its codex place stays retired (content.underworld_meta RETIRED), so saved codex bits keep their meaning; a codex that had it drops it, and the gold hanko needs the 33 rules left.
+
 Nettspend Pantheon removed (0.81.0). Seby asked for the secret Pantheon battle (0.75.0) to come out: content.pantheon, its main.lua hook, assets/{sprites,textures,audio}/pantheon and its de128.pantheon.* text in Eclipse's eng.toml are gone. Everything is kept on the nettspend-pantheon-backup branch of both DE128 and Eclipse. Eclipse's sf2.map.register before/secret and dialog picture pages stay as general API.
 
 Weapon lab (0.79.0). All five of Eclipse's weapon lab mechanics are on in every DE128 fight, online included (content.weapon_lab, sf2.game.enable): charged forward slashes, polearm tip hits, scythe executes, the Kusarigama's pull and Katars winning clashes point first. Needs Eclipse's matching commit (the new sf2.game.enable names); older builds refuse to load DE128. Not yet played in Unity.

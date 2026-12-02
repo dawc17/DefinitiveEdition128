@@ -17,7 +17,6 @@ local sf2 = require("sf2")
 -- what it left on when its seal breaks, the intermission starts or Star Clarity lifts it.
 
 local ICON = {
-    gale = sf2.assets.sprite("core:ui/skills/IconAgility_Blue"),
     wrath = sf2.assets.sprite("core:ui/skills/IconFurious"),
     vengeance = sf2.assets.sprite("core:ui/skills/IconAvenger"),
     relentless = sf2.assets.sprite("core:ui/skills/IconCrackedApple"),
@@ -46,36 +45,6 @@ RULES.thorny_walls = { art = "orange", state = function() return { due = 0 } end
             fighter:change_health(-0.025)
             fighter:set_model_color("#FF5A3C", 10)
         end
-    end,
-} }
-
--- Wind pushes both fighters one way and turns every 8 s, a second's warning first.
-local GALE_PERIOD, GALE_WARNING, GALE_PUSH = 480, 60, 1.2
-RULES.gale = { art = "orange", state = function() return { turn = -1, direction = 1, warned = false } end, player = {
-    on_tick = function(st, fighter, tick, on)
-        if not on then
-            st.turn = -1
-            return
-        end
-        if st.turn < 0 then st.turn = tick.frame + GALE_PERIOD end
-        if tick.frame >= st.turn then
-            st.direction = -st.direction
-            st.turn = tick.frame + GALE_PERIOD
-            st.warned = false
-        elseif not st.warned and tick.frame >= st.turn - GALE_WARNING then
-            st.warned = true
-            fighter:show_status_icon("uw_gale", ICON.gale, GALE_WARNING)
-        end
-        -- Hoaxen's tentacles strike where the pair stood when they began and drag the victim to his pivot
-        -- (HoaxenSpikeStrikePlayer, HoaxenPierceHit): shoving either body under them broke the strike
-        -- (Seby, 2026-12-01), so the wind rests while one plays.
-        local now = fighter:snapshot()
-        for _, who in ipairs({ now and now.self, now and now.opponent }) do
-            if who and who.animation and who.animation.name:find("Hoaxen", 1, true) then return end
-        end
-        local push = st.direction * GALE_PUSH * tick.delta_frames
-        fighter:move_by(push, 0)
-        if fighter.opponent then fighter.opponent:move_by(push, 0) end
     end,
 } }
 
