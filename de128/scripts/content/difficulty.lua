@@ -72,6 +72,8 @@ local TIERS = {
 
 -- Seconds per round of a score victory on every tier.
 local SCORE_VICTORY_ROUND = 40
+-- The game's usual round; the battle timer (content.timers) leaves shorter ones alone too.
+local STANDARD_ROUND = 99
 
 -- Fight kinds left as they are. The Underworld is excluded separately.
 local UNCHANGED = { tutorial = true, raid = true, other = true }
@@ -109,6 +111,8 @@ local POOLS = {
         "magic_pain_recharge", "overheat_defense", "regeneration", "rejuvenation", "shielding" },
 }
 local SLOT_ORDER = { "weapon", "ranged", "magic", "armor", "helm" }
+-- Magic charge enchantments do nothing for an enemy without magic (Seby, 2026-12-03).
+local NEEDS_MAGIC = { magic_damage_recharge = true, magic_pain_recharge = true }
 local ENCHANTMENT_PREFIX = "core:perks/perk_item_special_"
 
 local PERKS = {}
@@ -135,11 +139,14 @@ local function roll(seed, fight_id, enemy, tier)
     -- Both counts are drawn every time so both difficulties read the same sequence.
     local hard_count, very_hard_count = next_value(2), 1 + next_value(2)
     local count = tier == "very_hard" and very_hard_count or hard_count
-    local slots = {}
+    local slots, has_magic = {}, false
     for _, slot in ipairs(SLOT_ORDER) do
         for _, owned in ipairs(enemy.slots) do
             if owned == slot then slots[#slots + 1] = slot end
         end
+    end
+    for _, owned in ipairs(enemy.slots) do
+        if owned == "magic" then has_magic = true end
     end
     for i = #slots, 2, -1 do
         local j = next_value(i)
@@ -151,7 +158,7 @@ local function roll(seed, fight_id, enemy, tier)
         -- Earlier picks never depend on count, so Hard's picks are the front of Very Hard's.
         local options = {}
         for _, kind in ipairs(POOLS[slot]) do
-            if not used[kind] then options[#options + 1] = kind end
+            if not used[kind] and (has_magic or not NEEDS_MAGIC[kind]) then options[#options + 1] = kind end
         end
         if #options > 0 then
             local kind = options[next_value(#options)]
@@ -185,6 +192,9 @@ local function difficulty_plan(fight)
     -- A score victory is won on hits within its clock: the tiers' long rounds (Easy's 200 s)
     -- made it drag, so every tier plays it at SCORE_VICTORY_ROUND (owner, 2026-11-26).
     local round_time = fight.score_victory and SCORE_VICTORY_ROUND or tier.round_time
+    -- A round shorter than the usual 99 s is the fight's own rule (a challenge's short clock):
+    -- the difficulty keeps it (Seby, 2026-12-03).
+    if not fight.endless and fight.round_time > 0 and fight.round_time < STANDARD_ROUND then round_time = nil end
     local plan = { round_time = round_time, strength = strength, minimum_ratio = tier.minimum_ratio,
         ai = tier.ai, ai_add = tier.ai_add, arrow_color = tier.arrow }
     -- An Ascension enemy already carries the trial's own enchantment (content.ascension_rules).

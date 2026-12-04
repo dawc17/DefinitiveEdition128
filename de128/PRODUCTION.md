@@ -1,5 +1,7 @@
 # DE128 production record
 
+Seby notes 2026-12-04 (0.85.1). Hard and Very Hard no longer give an enemy without a magic the magic charge enchantments (magic_damage_recharge, magic_pain_recharge), which did nothing for it (content.difficulty NEEDS_MAGIC). A round shorter than the usual 99 seconds is the fight's own rule (a challenge's short clock), so the difficulty's round time leaves it alone, as Eclipse's battle timer now does (STANDARD_ROUND). Not yet played in Unity.
+
 Gale seal removed (0.85.0). Seby: the wind rule's push broke Hoaxen's tentacles and the Composite Sword, so the Gale seal is out of the Underworld (content.underworld_seal_rules) and the codex. Its codex place stays retired (content.underworld_meta RETIRED), so saved codex bits keep their meaning; a codex that had it drops it, and the gold hanko needs the 33 rules left.
 
 Nettspend Pantheon removed (0.81.0). Seby asked for the secret Pantheon battle (0.75.0) to come out: content.pantheon, its main.lua hook, assets/{sprites,textures,audio}/pantheon and its de128.pantheon.* text in Eclipse's eng.toml are gone. Everything is kept on the nettspend-pantheon-backup branch of both DE128 and Eclipse. Eclipse's sf2.map.register before/secret and dialog picture pages stay as general API.
