@@ -10,10 +10,10 @@ local CHALLENGERS = {
         key = "trickster", zone = "zone_1", battle = "challenger_trickster", x = 150, y = -55,
         alias = "characterTrickster", title = "TRICKSTER_Title", description = "descTrickster",
         location = "core:locations/mountain", music = "the_samurai_spirit", experience = 0,
-        first_name = "NAME_TRICKSTER", avatar = "man_nunchaku_new", voice = "Male",
+        first_name = "NAME_TRICKSTER", avatar = "man_nunchaku", voice = "Male",
         items = { "weapon/WEAPON_NUNCHAKU", "armor/ARMOR_RONIN", "helm/HELM_CONICAL_HAT" }, skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_OVERHEAT_WEAPON",
-        weapon = "WEAPON_NUNCHAKU", drop = "Trickster_drop", drop_image = "drop_nunchaku_new",
+        weapon = "WEAPON_NUNCHAKU", drop = "Trickster_drop", drop_image = "drop_nunchaku",
         grant = { perk = "PERK_ITEM_SPECIAL_OVERHEAT_WEAPON", chance = 0.3 },
         -- The game files this weapon under the CLANS shop group, which nothing unlocks, so the shop
         -- never listed the granted nunchaku (the other six drops are in ZONE_ groups the story opens).
@@ -23,10 +23,10 @@ local CHALLENGERS = {
         key = "hawk", zone = "zone_2", battle = "challenger_hawk", x = 10, y = 145,
         alias = "NAME_HAWK", title = "HAWK_Title", description = "descHawk",
         location = "core:locations/sakura", music = "the_blade_dance", experience = 1,
-        first_name = "NAME_HAWK", avatar = "man_ninja_naginata_new", voice = "Male",
+        first_name = "NAME_HAWK", avatar = "man_ninja_naginata", voice = "Male",
         items = { "weapon/WEAPON_NAGINATA", "armor/ARMOR_GREEN", "helm/HELM_GREEN_MASK" }, skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_BLOODRAGE_WEAPON",
-        weapon = "WEAPON_NAGINATA", drop = "Hawk_drop", drop_image = "drop_naginata_new",
+        weapon = "WEAPON_NAGINATA", drop = "Hawk_drop", drop_image = "drop_naginata",
         -- The archive grants PERK_ITEM_SPECIAL_BLOODRAGE_WEAPON_STRANGER, a DE-only
         -- child of the core Bloodrage perk whose Set repeats these exact values.
         grant = { perk = "PERK_ITEM_SPECIAL_BLOODRAGE_WEAPON", chance = 0.3,
@@ -36,35 +36,35 @@ local CHALLENGERS = {
         key = "rose", zone = "zone_3", battle = "challenger_rose", x = 80, y = -180,
         alias = "NAME_ROSE", title = "ROSE_Title", description = "descRose",
         location = "core:locations/pink_lake", music = "ronin", experience = 1,
-        first_name = "NAME_ROSE", avatar = "girl_katana_new", voice = "Female",
+        first_name = "NAME_ROSE", avatar = "girl_katana", voice = "Female",
         items = { "weapon/WEAPON_KATANA", "armor/ARMOR_WOMAN_GREEN", "helm/HELM_STEEL", "ranged/RANGED_HUNTERS_KNIVES" },
         skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_OVERHEAT_WEAPON",
-        weapon = "WEAPON_KATANA", drop = "Rose_drop", drop_image = "drop_katana_new",
+        weapon = "WEAPON_KATANA", drop = "Rose_drop", drop_image = "drop_katana",
         grant = { perk = "PERK_ITEM_SPECIAL_OVERHEAT_WEAPON", chance = 0.35, parameters = { DamageFactor = 15850 } },
     },
     {
         key = "fisher", zone = "zone_4", battle = "challenger_fisher", x = 105, y = -105,
         alias = "NAME_FISHER", title = "FISHER_Title", description = "descFisher",
         location = "core:locations/heaven", music = "clouds_heaven", experience = 1,
-        first_name = "NAME_FISHER", avatar = "man_cool_staff_new", voice = "Male",
+        first_name = "NAME_FISHER", avatar = "man_cool_staff", voice = "Male",
         items = { "weapon/WEAPON_WANDERER_STAFF", "armor/ARMOR_DRAGON", "helm/HELM_SILVER",
             "ranged/RANGED_HEAVY_SHURIKENS", "magic/MAGIC_BOMB" },
         skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_WEAKNESS_WEAPON",
-        weapon = "WEAPON_WANDERER_STAFF", drop = "Fisher_drop", drop_image = "drop_wanderer_staff_new",
+        weapon = "WEAPON_WANDERER_STAFF", drop = "Fisher_drop", drop_image = "drop_wanderer_staff",
         grant = { perk = "PERK_ITEM_SPECIAL_WEAKNESS_WEAPON", chance = 0.41, frames = 300, parameters = { Base = -20000 } },
     },
     {
         key = "outcast", zone = "zone_5", battle = "challenger_outcast", x = -125, y = 130,
         alias = "NAME_OUTCAST", title = "OUTCAST_Title", description = "descOutcast",
         location = "core:locations/snowy_peak", music = "fuji", experience = 1,
-        first_name = "NAME_OUTCAST", avatar = "man_heavy_kusarigama_new", voice = "Male",
+        first_name = "NAME_OUTCAST", avatar = "man_heavy_kusarigama", voice = "Male",
         items = { "weapon/WEAPON_HEAVY_KUSARIGAMA", "armor/ARMOR_GILDED", "helm/HELM_TWO_FACED",
             "ranged/RANGED_GHOST_KUNAI", "magic/MAGIC_LIGHTNING_ARROW" },
         skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_PRECISION_WEAPON",
-        weapon = "WEAPON_HEAVY_KUSARIGAMA", drop = "Outcast_drop", drop_image = "drop_kusarigama_new",
+        weapon = "WEAPON_HEAVY_KUSARIGAMA", drop = "Outcast_drop", drop_image = "drop_kusarigama",
         grant = { perk = "PERK_ITEM_SPECIAL_PRECISION_WEAPON", chance = 0.2, parameters = { DamageFactor = 10000 } },
     },
     {
@@ -73,12 +73,12 @@ local CHALLENGERS = {
         key = "ronin", zone = "zone_6", battle = "challenger_ronin", x = -440, y = 155,
         alias = "NAME_RONIN", title = "RONIN_Title", description = "descRonin",
         location = "core:locations/waterfall", music = "the_sky_isles", experience = 1,
-        first_name = "NAME_RONIN", avatar = "man_dadao_janissary_new", voice = "Male",
+        first_name = "NAME_RONIN", avatar = "man_dadao_janissary", voice = "Male",
         items = { "weapon/WEAPON_DADAO_JANISSARY", "armor/ARMOR_BIG_QUILTED", "helm/HELM_TWO_FACED",
             "ranged/RANGED_KUNAI_OF_WIND", "magic/MAGIC_WATER_BALL" },
         skeleton = "SkeletonHeavy",
         perk = "PERK_ITEM_SPECIAL_BLOODRAGE_WEAPON",
-        weapon = "WEAPON_DADAO_JANISSARY", drop = "Ronin_drop", drop_image = "drop_ring_sword_new",
+        weapon = "WEAPON_DADAO_JANISSARY", drop = "Ronin_drop", drop_image = "drop_ring_sword",
         -- As for Hawk: the archived _STRANGER perk is core Bloodrage with these values.
         grant = { perk = "PERK_ITEM_SPECIAL_BLOODRAGE_WEAPON", chance = 0.3,
             parameters = { Base = -1000, DamageFactor = 15850 } },
@@ -87,12 +87,12 @@ local CHALLENGERS = {
         key = "nova", zone = "zone_6", battle = "challenger_nova", x = -240, y = -235,
         alias = "NAME_IM_STRANGER", title = "NOVA_Title", description = "descNova",
         location = "core:locations/road", music = "the_monastery", experience = 1,
-        first_name = "NAME_IM_STRANGER", avatar = "girl_im_knuckles_new", voice = "Female",
+        first_name = "NAME_IM_STRANGER", avatar = "girl_im_knuckles", voice = "Female",
         items = { "weapon/WEAPON_STRANGER_KNUCKLES", "armor/ARMOR_WOMAN_GREEN", "helm/HELM_ASSASSIN",
             "ranged/RANGED_THROWING_AXE", "magic/MAGIC_FIRE_SPLASH" },
         skeleton = "Skeleton",
         perk = "PERK_ITEM_SPECIAL_INTOXICATION_WEAPON",
-        weapon = "WEAPON_STRANGER_KNUCKLES", drop = "Nova_drop", drop_image = "img_drop_im_knuckles_new",
+        weapon = "WEAPON_STRANGER_KNUCKLES", drop = "Nova_drop", drop_image = "img_drop_im_knuckles",
         grant = { perk = "PERK_ITEM_SPECIAL_INTOXICATION_WEAPON" },
     },
 }
@@ -100,6 +100,8 @@ local CHALLENGERS = {
 local UNLOCK_FIGHT = "core:fights/zone_7/c3_boss_titan/6"
 
 local function sprite(name) return sf2.assets.sprite("core:de128/sprites/challenger/" .. name:lower()) end
+-- Challenger portraits and drop pictures are the game's own UI/Users art.
+local function portrait(name) return sf2.assets.sprite("core:UI/Users/" .. name) end
 
 -- Saved drop set (sensei_state.lua): ",key,key," of Challenger keys.
 local function pending() return sf2.state.get("challenger_drops_pending") end
@@ -127,7 +129,7 @@ local function install(raid_charge_rule)
         for index, ref in ipairs(c.items) do items[index] = sf2.items.get("core:items/" .. ref) end
         local fighter = sf2.fighters.register {
             id = "challenger_" .. c.key, fighter = default, first_name = text.key(c.first_name),
-            avatar = sprite(c.avatar), voice = c.voice, attributes = { EnchantmentResistance = 100 },
+            avatar = portrait(c.avatar), voice = c.voice, attributes = { EnchantmentResistance = 100 },
             items = items, skeleton = c.skeleton,
         }
         local opponent = {
@@ -204,7 +206,7 @@ local function install(raid_charge_rule)
             if pending():find("," .. c.key .. ",", 1, true) then
                 view = sf2.story.play_sequence {
                     steps = { { dialog = {
-                        title = text[c.weapon], portrait = sprite(c.drop_image),
+                        title = text[c.weapon], portrait = portrait(c.drop_image),
                         lines = { { text = text[c.drop] } }, button = text.OK,
                     } } },
                     on_complete = function()

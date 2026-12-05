@@ -66,11 +66,11 @@ local OWNED_BUTTONS = {
     BattleBtnPuppeteer = true, BattleBtnRakshasa = true, BattleBtnRavana = true, BattleBtnShurale = true,
     BattleBtnSnowflake = true, BattleBtnWindWolf = true, BattleBtnPrince = true,
 }
--- Only this owner portrait is packaged by DE128. The older boss_wind_wolf_new name is
--- already a native core resource. Power Mode bosses show their normal twin's portrait
--- (Seby, 2026-12-05: the separate hard mode portraits were removed).
-local OWNED_AVATARS = {
-    boss_architect_hummer_new = true,
+-- Avatars are native core portraits (UI/Users). boss_architect_hummer_new was a DE128 copy
+-- of the core boss_architect_hummer picture. Power Mode bosses show their normal twin's
+-- portrait (Seby, 2026-12-05: the separate hard mode portraits were removed).
+local SAME_AS_CORE = {
+    boss_architect_hummer_new = "boss_architect_hummer",
 }
 
 -- seby's Underworld map art (2026-10-22), one page per tier: tiers 1-4 in daylight and
@@ -83,10 +83,7 @@ local TIER8_PLACES = {
 }
 
 local function avatar(name)
-    if OWNED_AVATARS[name] then
-        return sf2.assets.sprite("core:de128/sprites/underworld/" .. name)
-    end
-    return name
+    return SAME_AS_CORE[name] or name
 end
 
 local BATTLE_TYPES = { final = "final", survival = "survival" }
