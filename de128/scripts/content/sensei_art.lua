@@ -14,7 +14,7 @@ local function portrait(name)
     assert(type(name) == "string" and name ~= "", "Portrait name required")
     local handle = cache[name]
     if not handle then
-        handle = owned[name] and sf2.assets.sprite("sprites/sensei/" .. name)
+        handle = owned[name] and sf2.assets.sprite("core:de128/sprites/sensei/" .. name)
             or sf2.assets.sprite("core:ui/users/" .. name:lower())
         cache[name] = handle
     end
@@ -30,7 +30,7 @@ end
 -- Each act has the owner's own preview (2026-11, sprites/sensei/act<n>); the pvp arena
 -- previews are absent from core; preview_main.* stays native.
 local function preview(name)
-    if name:find("^act%d$") or name:find("^preview_pvp_") then return sf2.assets.sprite("sprites/sensei/" .. name) end
+    if name:find("^act%d$") or name:find("^preview_pvp_") then return sf2.assets.sprite("core:de128/sprites/sensei/" .. name) end
     return name
 end
 

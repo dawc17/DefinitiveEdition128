@@ -26,12 +26,12 @@ local INK = { orange = "#D9822B", red = "#B8342A", jade = "#3F8F7C", green = "#6
 
 -- Pictures (assets/textures/underworld_meta, cut from the game's seal art with ImageMagick):
 -- shard_<art> a jagged piece of the seal, codex_<art> the seal with its cracks, pact a red hanko.
-local pictures = { shard = {}, codex = {}, pact = sf2.assets.sprite("sprites/underworld_meta/pact"),
-    omen = sf2.assets.sprite("sprites/underworld_meta/omen"),
-    momentum = sf2.assets.sprite("sprites/underworld_seals/red_broken") }
+local pictures = { shard = {}, codex = {}, pact = sf2.assets.sprite("core:de128/sprites/underworld_meta/pact"),
+    omen = sf2.assets.sprite("core:de128/sprites/underworld_meta/omen"),
+    momentum = sf2.assets.sprite("core:de128/sprites/underworld_seals/red_broken") }
 for _, art in ipairs(ARTS) do
-    pictures.shard[art] = sf2.assets.sprite("sprites/underworld_meta/shard_" .. art)
-    pictures.codex[art] = sf2.assets.sprite("sprites/underworld_meta/codex_" .. art)
+    pictures.shard[art] = sf2.assets.sprite("core:de128/sprites/underworld_meta/shard_" .. art)
+    pictures.codex[art] = sf2.assets.sprite("core:de128/sprites/underworld_meta/codex_" .. art)
 end
 
 local shards, shard_keys = {}, {}

@@ -25,15 +25,15 @@ local choices = {
 }
 
 for _, choice in ipairs(choices) do
-    choice.preview = sf2.assets.sprite("sprites/dojo_changer/" .. choice.location)
+    choice.preview = sf2.assets.sprite("core:de128/sprites/dojo_changer/" .. choice.location)
     choice.name = words.get(choice.label)
 end
 -- Eclipse draws the picker (a large medallion with a gliding strip) and hosts its
 -- button in the dojo menu, below the disciple toggle's slot.
 sf2.world.dojo_picker {
     id = "dojo_changer",
-    button = sf2.assets.sprite("sprites/dojo_changer/button"),
-    button_pressed = sf2.assets.sprite("sprites/dojo_changer/button_pressed"),
+    button = sf2.assets.sprite("core:de128/sprites/dojo_changer/button"),
+    button_pressed = sf2.assets.sprite("core:de128/sprites/dojo_changer/button_pressed"),
     title = words.get("DojoChangerTitle"),
     choices = (function()
         local list = {}

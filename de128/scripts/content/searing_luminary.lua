@@ -37,7 +37,7 @@ local TINTS = { "#FFFFFF80", "#FFFFFF99" }
 local function frames(art, name, count)
     local list = {}
     for index = 1, count do
-        list[index] = sf2.assets.sprite(string.format("sprites/searing_aura/mgc_fenix_%s_effect_%s_%02d", art, name, index))
+        list[index] = sf2.assets.sprite(string.format("core:de128/sprites/searing_aura/mgc_fenix_%s_effect_%s_%02d", art, name, index))
     end
     return list
 end

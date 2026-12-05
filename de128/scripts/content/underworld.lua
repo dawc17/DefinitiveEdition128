@@ -39,7 +39,7 @@ local OWNED_MUSIC = {
     fear = "core:gamedata/music/the_inevitability",
     fight38_sakura_forest = "core:gamedata/music/the_sakura_forest",
     fight43_bihu_india = "core:gamedata/music/bihu_india",
-    fight_halloween2019 = "audio/underworld/fight_halloween2019",
+    fight_halloween2019 = "core:de128/audio/underworld/fight_halloween2019",
     fight_halloween2022 = "core:gamedata/music/hw22",
     fight_independence_day = "core:gamedata/music/the_bearfoot_tribe",
     flying_rocks = "core:gamedata/music/the_flying_rocks",
@@ -48,7 +48,7 @@ local OWNED_MUSIC = {
     holyman7 = "core:gamedata/music/the_rats_underworld",
     holyman8 = "core:gamedata/music/lord_of_the_lies",
     hunger = "core:gamedata/music/raids_hunger",
-    ninja_in_the_night_old = "audio/campaign/ninja_in_the_night_old",
+    ninja_in_the_night_old = "core:de128/audio/campaign/ninja_in_the_night_old",
     raid_hw24 = "core:gamedata/music/raid_hw24",
     raid_newyear18 = "core:gamedata/music/new_year_18",
     raids_berstuuk = "core:gamedata/music/raids_berstuuk",
@@ -66,19 +66,11 @@ local OWNED_BUTTONS = {
     BattleBtnPuppeteer = true, BattleBtnRakshasa = true, BattleBtnRavana = true, BattleBtnShurale = true,
     BattleBtnSnowflake = true, BattleBtnWindWolf = true, BattleBtnPrince = true,
 }
--- Only these twenty owner portraits are packaged by DE128. The older
--- boss_wind_wolf_new name is already a native core resource.
+-- Only this owner portrait is packaged by DE128. The older boss_wind_wolf_new name is
+-- already a native core resource. Power Mode bosses show their normal twin's portrait
+-- (Seby, 2026-12-05: the separate hard mode portraits were removed).
 local OWNED_AVATARS = {
-    boss_architect_hummer_new = true, boss_arkhos_hardmode_new = true,
-    boss_bison_hard_new = true, boss_crystal_hardmode_new = true,
-    boss_fatum_hardmode_new = true, boss_fire_hardmode_new = true,
-    boss_hoaxen_hardmode_new = true, boss_hunger_hardmode_new = true,
-    boss_lamb_fungus_hard_new = true, boss_lamb_hard_new = true,
-    boss_lamb_hunger_hard_new = true, boss_mushroom_hardmode_new = true,
-    boss_rakshasa_hardmode_new = true, boss_ravana_hard_new = true,
-    boss_saturn_hard_new = true, boss_tenebris_hardmode_new = true,
-    boss_vortex_hardmode_new = true, boss_war_hardmode_new = true,
-    boss_whisper_hardmode_new = true, new_man_shuang_gou_hardmode_new = true,
+    boss_architect_hummer_new = true,
 }
 
 -- seby's Underworld map art (2026-10-22), one page per tier: tiers 1-4 in daylight and
@@ -92,7 +84,7 @@ local TIER8_PLACES = {
 
 local function avatar(name)
     if OWNED_AVATARS[name] then
-        return sf2.assets.sprite("sprites/underworld/" .. name)
+        return sf2.assets.sprite("core:de128/sprites/underworld/" .. name)
     end
     return name
 end
@@ -259,7 +251,7 @@ local function install(raid_charge_rule)
     for _, spec in ipairs(data.zones[4].battles) do places[spec.name] = spec end
     for tier, zone_spec in ipairs(data.zones) do
         local zone_id = "underworld_tier_" .. tier
-        local art = sf2.assets.sprite("sprites/underworld/maps/tier" .. tier)
+        local art = sf2.assets.sprite("core:de128/sprites/underworld/maps/tier" .. tier)
         local zone = sf2.map.register { id = zone_id, art = art, underworld = true }
         -- The map footer names a page by the text registered as zones/<page id>: the game's
         -- own raid tier name (ZONE_RAID, ZONE_RAID1 ...).
@@ -271,10 +263,10 @@ local function install(raid_charge_rule)
                 local icons = nil
                 if spec.icon_atlas and OWNED_BUTTONS[spec.icon_atlas] then
                     icons = {
-                        base = sf2.assets.sprite("sprites/underworld/" .. spec.icon_atlas:lower() .. "_base"),
-                        active = sf2.assets.sprite("sprites/underworld/" .. spec.icon_atlas:lower() .. "_active"),
+                        base = sf2.assets.sprite("core:de128/sprites/underworld/" .. spec.icon_atlas:lower() .. "_base"),
+                        active = sf2.assets.sprite("core:de128/sprites/underworld/" .. spec.icon_atlas:lower() .. "_active"),
                         -- Generated from base and active (Tools/Recovery/BuildDE128PressedBattleIcons.py).
-                        pressed = sf2.assets.sprite("sprites/underworld/" .. spec.icon_atlas:lower() .. "_pressed"),
+                        pressed = sf2.assets.sprite("core:de128/sprites/underworld/" .. spec.icon_atlas:lower() .. "_pressed"),
                     }
                 end
                 local level = OPEN_SOONER[spec.name:gsub("_HARDMODE$", "")] or spec.description_level

@@ -7,8 +7,8 @@ local words = require("content.text")
 sf2.profile.avatar_picker {
     id = "avatar_changer",
     -- A portrait glyph on the dojo menu's button disc (built from the difficulty button's disc).
-    button = sf2.assets.sprite("sprites/avatar_changer/button"),
-    button_pressed = sf2.assets.sprite("sprites/avatar_changer/button_pressed"),
+    button = sf2.assets.sprite("core:de128/sprites/avatar_changer/button"),
+    button_pressed = sf2.assets.sprite("core:de128/sprites/avatar_changer/button_pressed"),
     -- The fight content.challengers also unlocks on: the final story Titan fight.
     unlock_fight = "core:fights/zone_7/c3_boss_titan/6",
     choices = {

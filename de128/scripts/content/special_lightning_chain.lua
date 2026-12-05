@@ -24,7 +24,7 @@ local SIZES = { { 166, 172 }, { 196, 200 }, { 328, 338 }, { 422, 408 }, { 448, 4
     { 460, 472 }, { 472, 494 }, { 452, 464 }, { 394, 402 }, { 344, 304 } }
 local FRAMES = {}
 for index = 1, #SIZES do
-    FRAMES[index] = sf2.assets.sprite(string.format("sprites/lightning_charge/magic_lightning_discharge_%02d", index))
+    FRAMES[index] = sf2.assets.sprite(string.format("core:de128/sprites/lightning_charge/magic_lightning_discharge_%02d", index))
 end
 -- Body points a charge can sit on, one charge each, a few units off the point.
 local SPOTS = { "head", "neck", "chest", "stomach", "pelvis", "left_shoulder", "right_shoulder",

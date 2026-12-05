@@ -14,7 +14,7 @@ local DEBUG_GUIDE = words.read("de128.uw_meta.guide.debug")
 -- state and native story dialogs. No XML or native user variable is read.
 
 -- Native resources absent from the packaged-art catalog ship with DE128.
-local OWNED_PORTRAITS = { character_may_1 = "sprites/underworld/character_may_1", character_may_4 = "sprites/underworld/character_may_4" }
+local OWNED_PORTRAITS = { character_may_1 = "core:de128/sprites/underworld/character_may_1", character_may_4 = "core:de128/sprites/underworld/character_may_4" }
 local portraits = {}
 local function portrait(name)
     if name == nil then return nil end

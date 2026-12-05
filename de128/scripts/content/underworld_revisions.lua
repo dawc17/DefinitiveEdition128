@@ -44,7 +44,7 @@ local function revise_prince(data)
     local _, _, battle = find_battle(data, PRINCE_BATTLE)
     -- The owner's 2026-11 preview, first drawn for the Sensei story's Act 6. That act now shows
     -- Seby's own picture (2026-11-27, sprites/sensei/act6), so the Prince keeps this one here.
-    battle.preview_sprite = "sprites/underworld/preview_prince"
+    battle.preview_sprite = "core:de128/sprites/underworld/preview_prince"
     for _, fight in ipairs(battle.fights) do
         for position, row in ipairs(fight.warriors) do
             if row.template == PRINCE then
@@ -108,7 +108,7 @@ local SHARED_PLACES = {
 -- Seby's 2026-11 preview for the tier 1 Puppeteer (the hard mode keeps the archive's).
 local function revise_puppeteer(data)
     local _, _, battle = find_battle(data, "BOSS_PUPPETEER")
-    battle.preview_sprite = "sprites/underworld/preview_puppeteer"
+    battle.preview_sprite = "core:de128/sprites/underworld/preview_puppeteer"
 end
 
 local function place_battle(data, name, place)

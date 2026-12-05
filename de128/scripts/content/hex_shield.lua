@@ -33,7 +33,7 @@ local behavior = {
     end,
 }
 
-local icon = sf2.assets.sprite("sprites/abilities/titans_shield")
+local icon = sf2.assets.sprite("core:de128/sprites/abilities/titans_shield")
 local name = words.own("special.hex_shield.name", "TitanShield")
 local description = words.own("special.hex_shield.description", "special.hex_shield.description")
 local perk = sf2.perks.register {
@@ -53,6 +53,6 @@ local enchantment = sf2.perks.register {
 
 sf2.perks.patch { perk = perk, recharge_indicator = {
     flags = { sf2.mod.id .. ":behaviors/hex_shield:down" },
-    ready = icon, cooldown = sf2.assets.sprite("sprites/abilities/titans_shield_cooldown") } }
+    ready = icon, cooldown = sf2.assets.sprite("core:de128/sprites/abilities/titans_shield_cooldown") } }
 
 return enchantment

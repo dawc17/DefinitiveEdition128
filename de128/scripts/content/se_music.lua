@@ -28,7 +28,7 @@ local tracks = {
 for _, track in ipairs(tracks) do
     sf2.assets.replace {
         music = track.music,
-        replacement = sf2.assets.audio("audio/se_music/" .. track.file),
+        replacement = sf2.assets.audio("core:de128/audio/se_music/" .. track.file),
         setting = se_music,
     }
 end
@@ -66,7 +66,7 @@ local dojo_theme = sf2.settings.choice {
 for _, theme in ipairs(themes) do
     sf2.assets.replace {
         music = "menu",
-        replacement = sf2.assets.audio("audio/" .. theme.file),
+        replacement = sf2.assets.audio("core:de128/audio/" .. theme.file),
         setting = dojo_theme,
         choice = theme.id,
     }

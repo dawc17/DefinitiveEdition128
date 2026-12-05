@@ -173,7 +173,7 @@ local function register()
             display_name = words.own("chest." .. chest.id .. ".name", chest.name),
             description = words.own("chest." .. chest.id .. ".description", chest.text),
             icon = chest.icon and sf2.assets.sprite("core:UI/Items/" .. chest.icon)
-                or sf2.assets.sprite("sprites/chests/placeholder"),
+                or sf2.assets.sprite("core:de128/sprites/chests/placeholder"),
             shop = {
                 level = chest.level, group = shop_groups.game(shop_groups.for_level(chest.level)),
                 price = { gems = chest_price(chest.level) },

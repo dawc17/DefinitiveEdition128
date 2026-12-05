@@ -99,7 +99,7 @@ local CHALLENGERS = {
 -- The first normal Titan win reveals all seven entries.
 local UNLOCK_FIGHT = "core:fights/zone_7/c3_boss_titan/6"
 
-local function sprite(name) return sf2.assets.sprite("sprites/challenger/" .. name:lower()) end
+local function sprite(name) return sf2.assets.sprite("core:de128/sprites/challenger/" .. name:lower()) end
 
 -- Saved drop set (sensei_state.lua): ",key,key," of Challenger keys.
 local function pending() return sf2.state.get("challenger_drops_pending") end

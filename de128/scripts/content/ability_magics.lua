@@ -25,7 +25,7 @@ for _, row in ipairs(rows) do
     local item = sf2.items.register {
         category = "magic", id = row.id,
         display_name = words.own("item." .. row.id, row.text),
-        icon = sf2.assets.sprite("sprites/abilities/" .. row.id),
+        icon = sf2.assets.sprite("core:de128/sprites/abilities/" .. row.id),
         model = sf2.assets.model("core:gamedata/models/mdl_magic_fireball"),
         subtype = row.subtype,
         shop = { level = row.level, price = { gems = row.gems } },

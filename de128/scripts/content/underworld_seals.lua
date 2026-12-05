@@ -189,7 +189,7 @@ local function sprites(art)
     if not seal_sprites[art] then
         seal_sprites[art] = {
             intact = sf2.assets.sprite("core:ui/items/img_drop_" .. art .. "_seal"),
-            broken = sf2.assets.sprite("sprites/underworld_seals/" .. art .. "_broken"),
+            broken = sf2.assets.sprite("core:de128/sprites/underworld_seals/" .. art .. "_broken"),
         }
     end
     return seal_sprites[art]

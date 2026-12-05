@@ -32,7 +32,7 @@ local MAY = panel("preview_fights.may", "de128.battle_previews.may_challenger")
 -- twin): each shows Seby's own picture (2026-11-22) and is titled with the bodyguard's name.
 local BODYGUARDS = {}
 for index, key in ipairs({ "assassin", "master", "guru", "corsair", "emperor" }) do
-    BODYGUARDS[index] = panel(sf2.assets.sprite("sprites/titan_bodyguards/preview_" .. key), "de128.battle_previews." .. key)
+    BODYGUARDS[index] = panel(sf2.assets.sprite("core:de128/sprites/titan_bodyguards/preview_" .. key), "de128.battle_previews." .. key)
 end
 
 -- Act 3's Sensei battle fights in the village, which the Special Edition locations switch swaps
@@ -40,14 +40,14 @@ end
 -- Chosen here because replace_preview only takes battles already registered, and these are
 -- registered later in loading (content.sensei_battles).
 local se_locations = require("content.se_locations").setting
-local ACT3_SE = sf2.assets.sprite("sprites/sensei/act3_se")
+local ACT3_SE = sf2.assets.sprite("core:de128/sprites/sensei/act3_se")
 local ACT3 = { ["de128:battles/sensei_act_3_normal"] = true, ["de128:battles/sensei_act_3_eclipse"] = true }
 -- Four Challengers fight on stages the same switch swaps (mountain, sakura, pink_lake,
 -- waterfall); Seby's pictures of them on the Special Edition stage (2026-11-15) show with it.
 -- Fisher, Outcast and Nova keep theirs. The battles come from content.challengers.
 local CHALLENGERS_SE = {}
 for _, key in ipairs({ "trickster", "hawk", "rose", "ronin" }) do
-    CHALLENGERS_SE["de128:battles/challenger_" .. key] = sf2.assets.sprite("sprites/challenger/preview_" .. key .. "_se")
+    CHALLENGERS_SE["de128:battles/challenger_" .. key] = sf2.assets.sprite("core:de128/sprites/challenger/preview_" .. key .. "_se")
 end
 local TITAN = {
     ["core:battles/zone_7/c3_boss_titan"] = { may = "core:fights/zone_7/c3_fightwithmay/1" },

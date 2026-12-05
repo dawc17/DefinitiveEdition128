@@ -33,11 +33,11 @@ end
 -- Owner-supplied enchantment icons (Tools/Recovery/ImportDE128AbilityIcons.py):
 -- sprites/abilities/<key> while ready, <key>_cooldown (greyed) while recharging.
 local function icon(key)
-    return sf2.assets.sprite("sprites/abilities/" .. key)
+    return sf2.assets.sprite("core:de128/sprites/abilities/" .. key)
 end
 
 local function cooldown_icon(key)
-    return sf2.assets.sprite("sprites/abilities/" .. key .. "_cooldown")
+    return sf2.assets.sprite("core:de128/sprites/abilities/" .. key .. "_cooldown")
 end
 
 -- key: frames/initial_frames from the perk's <Set>; native: the core perk's

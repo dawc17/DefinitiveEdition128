@@ -138,7 +138,7 @@ return sf2.perks.register {
     id = "revival_heal",
     display_name = words.own("special.revival_heal.name", "special.revival_heal.name"),
     description = words.own("special.revival_heal.description", "special.revival_heal.description"),
-    icon = sf2.assets.sprite("sprites/enchantments/revival_heal"),
+    icon = sf2.assets.sprite("core:de128/sprites/enchantments/revival_heal"),
     kind = "combo",
     behavior = behavior,
 }

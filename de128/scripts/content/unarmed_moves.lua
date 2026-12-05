@@ -10,7 +10,7 @@ local sf2 = require("sf2")
 -- moves.xml gives Wall Run High Punch's picture in the profile's move list; Seby drew it its own
 -- (sprites/moves/wall_run, from Tools/Recovery/ImportDE128AbilityIcons.py).
 local profile_icons = {
-    WallRunUp = { expected = "Trick5.high_punch", value = sf2.assets.sprite("sprites/moves/wall_run") },
+    WallRunUp = { expected = "Trick5.high_punch", value = sf2.assets.sprite("core:de128/sprites/moves/wall_run") },
 }
 for _, move in ipairs({
     "FrontJumpScissorsKick", "AxeKickOld", "WallRunUp", "AirPunch",

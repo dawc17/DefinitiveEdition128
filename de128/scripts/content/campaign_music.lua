@@ -4,9 +4,9 @@ local sf2 = require("sf2")
 -- existing campaign battles. Patch each fight so its native XML projection
 -- keeps the base battle and campaign progression intact.
 local tracks = {
-    ninja_in_the_night_old = sf2.assets.audio("audio/campaign/ninja_in_the_night_old"),
-    old_sensei_old = sf2.assets.audio("audio/campaign/old_sensei_old"),
-    deadly_smoke_old = sf2.assets.audio("audio/campaign/deadly_smoke_old"),
+    ninja_in_the_night_old = sf2.assets.audio("core:de128/audio/campaign/ninja_in_the_night_old"),
+    old_sensei_old = sf2.assets.audio("core:de128/audio/campaign/old_sensei_old"),
+    deadly_smoke_old = sf2.assets.audio("core:de128/audio/campaign/deadly_smoke_old"),
     burning_town_old = sf2.assets.audio("core:gamedata/music/burning_town_old"),
 }
 

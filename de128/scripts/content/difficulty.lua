@@ -235,8 +235,8 @@ end)
 -- The dojo's Difficulty button opens Eclipse's difficulty screen (the same one a new save
 -- shows) to change the difficulty or lock it for this save.
 local BUTTON = sf2.ui.dojo_button { id = "difficulty",
-    image = sf2.assets.sprite("sprites/difficulty/button"),
-    pressed_image = sf2.assets.sprite("sprites/difficulty/button_pressed") }
+    image = sf2.assets.sprite("core:de128/sprites/difficulty/button"),
+    pressed_image = sf2.assets.sprite("core:de128/sprites/difficulty/button_pressed") }
 
 sf2.story.on("dojo_button", function(event)
     if event.button == BUTTON then sf2.saves.show(OPTION) end

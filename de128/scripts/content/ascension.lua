@@ -73,8 +73,8 @@ local puppeteer = sf2.assets.sprite("core:ui/users/character_puppeteer")
 -- Two pictures (owner, 2026-11-27): Seby's stack of three tickets (0.70.0) in the shop and the
 -- lottery, which show the item's icon, and the single 1.9.38 card everywhere else: the ticket
 -- check and its buttons (entry_dialog icon) and the "Acquired" cards.
-local ticket_icon = sf2.assets.sprite("sprites/ascension/tickets")
-local ticket_card = sf2.assets.sprite("sprites/ascension/ticket")
+local ticket_icon = sf2.assets.sprite("core:de128/sprites/ascension/tickets")
+local ticket_card = sf2.assets.sprite("core:de128/sprites/ascension/ticket")
 
 local ticket = sf2.items.register {
     category = "consumable", id = "ascension_ticket",
@@ -126,7 +126,7 @@ local CHESTS = { 1, 1, 2, 2, 3 }
 -- The archive's Lottery Type, which picks the lottery screen's scroll.
 local CHEST_TYPES = { "bronze", "silver", "gold" }
 local chest_pictures = {}
-for tier = 1, 3 do chest_pictures[tier] = sf2.assets.sprite("sprites/ascension/challenge2_chest_" .. tier) end
+for tier = 1, 3 do chest_pictures[tier] = sf2.assets.sprite("core:de128/sprites/ascension/challenge2_chest_" .. tier) end
 local monk_items = {}
 
 local function piece_slot(piece)
