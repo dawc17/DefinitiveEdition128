@@ -72,7 +72,11 @@ local move = sf2.moves.register {
         [39] = whirl("MagicWarWhirlffectMiddle", "mgc_war_ability_middle", true, 1),
         [180] = { { stop_effect = "MagicWarWhirlffectMiddle" },
             whirl("MagicWarWhirlffectMiddle", "mgc_war_ability_end", false, 3) },
-        -- No `hit` stop: the move is uninterruptible, so a hit that lands mid-whirl (armored) must not cut the effect or sound.
+        -- A hit that interrupts the whirl (ranged, magic, an ability) stops its effect and sound, as
+        -- in vanilla; `finish` only runs when the whirl plays out. Armored melee hits run no `hit`
+        -- actions (Eclipse 1.2.0), so they leave the whirl alone. Without this, interrupted whirls
+        -- left their looping effect and the sound behind and they piled up (Emerald, 2026-12).
+        hit = { { stop_effect = "MagicWarWhirlffectMiddle" }, { stop_sound = "snd_blade_fury" } },
         finish = { { stop_effect = "MagicWarWhirlffectMiddle" }, { stop_sound = "snd_blade_fury" } },
         strike = { sound = HITS },
     },
