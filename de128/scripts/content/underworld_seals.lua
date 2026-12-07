@@ -358,19 +358,17 @@ local function open_prepare()
     }
 end
 
--- During the intermission only: a small Prepare button under the health bars and the time left.
+-- During the intermission only: a small Prepare button under the health bars. The time left
+-- shows on the round clock above the pause button, as a normal fight's seconds do, instead of a
+-- bar under the button (Seby, 2026-12-04). Eclipse darkens the view under the pause screen and
+-- hides it in photo mode.
 local function open_intermission()
     words.refresh()
     close_view(intermission)
     intermission = sf2.ui.open {
-        id = "uw_seals_intermission", mount = "hud", placement = { anchor = "top", x = 0, y = 150 },
-        -- The time left runs under the button, in a dark sleeve (Seby 2026-11-29). Eclipse darkens
-        -- the view under the pause screen and hides it in photo mode.
-        root = { kind = "column", width = 220, height = 72, gap = 6, children = {
+        id = "uw_seals_intermission", mount = "hud", placement = { anchor = "top", x = 0, y = 175 },
+        root = { kind = "column", width = 220, height = 48, children = {
             { id = "prepare", kind = "button", width = 200, height = 48, text = TEXT["hud.prepare"], on_click = open_prepare },
-            { id = "time_sleeve", kind = "row", width = 180, height = 18, style = { background_color = "#24160ED9" }, children = {
-                { id = "time", kind = "progress", width = 170, height = 10, value = 1, style = { fill_color = run.boss.glow } },
-            } },
         } },
     }
 end
@@ -449,6 +447,7 @@ local function end_intermission(fighter, now)
     close_view(prepare)
     close_view(intermission)
     intermission = nil
+    fighter:set_clock(nil)
     local seal = run.boss.seals[run.seal]
     -- Whatever chipped him while he waited (bleeding, burns) is undone.
     fighter.opponent:change_health(seal.top - now.opponent.health)
@@ -483,8 +482,8 @@ local function tick_fight(fighter, tick)
     end
     if run.hold_until then
         if run.frame >= run.hold_until then end_intermission(fighter, now)
-        elseif intermission and sf2.ui.is_open(intermission) and run.frame % 3 == 0 then
-            sf2.ui.update(intermission, "time", { value = math.max(0, run.hold_until - run.frame) / INTERMISSION })
+        else
+            fighter:set_clock(math.ceil(math.max(0, run.hold_until - run.frame) / 60))
         end
     else
         if run.clear_until and run.frame >= run.clear_until then
@@ -601,6 +600,7 @@ local function end_fight(fighter, event)
     close_view(prepare)
     close_view(intermission)
     intermission = nil
+    fighter:set_clock(nil)
     run = nil
     -- Last, so a refused screen cannot leave the run behind.
     show_results(boss, ended)

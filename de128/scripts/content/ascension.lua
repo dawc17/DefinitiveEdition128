@@ -275,6 +275,16 @@ local function play(steps, on_complete)
     return view
 end
 
+-- Whether the save has met Ascension's requirement (Tournament stage 12 or later), kept once seen
+-- because replays reset fight records. A save unlocked under older rules without it stays locked
+-- until then (Seby, 2026-12-07: Ascension was playable before its tournament stages).
+local function earned()
+    if has("earned") then return true end
+    if not any_won(UNLOCK_FIGHTS) then return false end
+    add("earned")
+    return true
+end
+
 local function reveal()
     if has("unlocked") or has("locked") then return end
     if not any_won(LOCK_FIGHTS) then return end
@@ -330,9 +340,10 @@ show_next = function()
     if scene ~= "map" or view or shared.dialogue_pending() or shared.defeat_pending() then return end
     reveal()
     if not has("unlocked") then
-        if any_won(UNLOCK_FIGHTS) then unlock() end
+        if earned() then unlock() end
         return
     end
+    sf2.map.lock { battle = battle, locked = not earned() }
     -- The consolation tickets stay owed (saved) until they are given on the map.
     if has("consolation_owed") then
         local queued = false
@@ -431,6 +442,10 @@ sf2.story.on("map_button", function() show_next() end)
 -- AscensionZoneIntro: the Puppeteer tells the Monk's story the first time the player enters.
 for _, fight in ipairs(fights) do
     sf2.story.before_fight(fight, function(request)
+        if not earned() then
+            sf2.map.lock { battle = battle, locked = true }
+            return false
+        end
         if has("zone_intro") then return true end
         local opened = sf2.story.play_sequence {
             steps = {
