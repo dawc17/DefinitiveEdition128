@@ -25,6 +25,11 @@ local ICON = {
     overcharge = sf2.assets.sprite("core:ui/skills/IconOvercharge"),
 }
 
+-- The longest a status icon shows (Eclipse refuses more); a lasting icon is shown again before
+-- it runs out. Asking for 36000 frames failed on every tick: the error each frame was the
+-- Mounting Wrath lag, and it cut short the boss's other rules for that tick.
+local ICON_FRAMES, ICON_REFRESH = 3600, 3000
+
 local function frame(fighter)
     local now = fighter:snapshot()
     return now and now.frame or 0
@@ -70,7 +75,7 @@ RULES.glass_cannon = { art = "red", player = { on_damage_dealing = double }, opp
 
 -- On the boss: +10% damage for every 10 s spent in the seal, up to double.
 local WRATH_STEP, WRATH_MAX = 600, 10
-RULES.mounting_wrath = { art = "red", state = function() return { frames = 0, stacks = 0 } end, opponent = {
+RULES.mounting_wrath = { art = "red", state = function() return { frames = 0, stacks = 0, icon_due = 0 } end, opponent = {
     on_tick = function(st, fighter, tick, on)
         if not on then
             if st.stacks > 0 then
@@ -82,10 +87,12 @@ RULES.mounting_wrath = { art = "red", state = function() return { frames = 0, st
         end
         st.frames = st.frames + tick.delta_frames
         local stacks = math.min(WRATH_MAX, math.floor(st.frames / WRATH_STEP))
-        if stacks > 0 and stacks ~= st.stacks then
-            fighter:show_status_icon("uw_wrath", ICON.wrath, 36000, stacks)
-        end
+        local changed = stacks ~= st.stacks
         st.stacks = stacks
+        if stacks > 0 and (changed or tick.frame >= st.icon_due) then
+            st.icon_due = tick.frame + ICON_REFRESH
+            fighter:show_status_icon("uw_wrath", ICON.wrath, ICON_FRAMES, stacks)
+        end
     end,
     on_damage_dealing = function(st, fighter)
         if st.stacks > 0 then fighter:scale_outgoing_damage(1 + 0.1 * st.stacks) end
@@ -108,13 +115,6 @@ RULES.vengeance = { art = "red", state = function() return { armed_until = -1 } 
         else
             fighter:scale_outgoing_damage(0.75)
         end
-    end,
-} }
-
--- On the boss: no flinch or knockback from your hits.
-RULES.unflinching = { art = "red", opponent = {
-    on_hit_pre_crit = function(_, fighter, event)
-        if event.target == "self" and not event.blocked then fighter:set_hit_armored(true) end
     end,
 } }
 
@@ -302,7 +302,7 @@ RULES.slow_hands = { art = "blue", round = true, state = function() return { mag
 
 -- On the boss: his magic fills on its own, a full charge every 20 s on top of the usual.
 local OVERCHARGE_FILL = 1200
-RULES.overcharge = { art = "blue", state = function() return { shown = false } end, opponent = {
+RULES.overcharge = { art = "blue", state = function() return { shown = false, icon_due = 0 } end, opponent = {
     on_tick = function(st, fighter, tick, on)
         if not on then
             if st.shown then
@@ -312,9 +312,10 @@ RULES.overcharge = { art = "blue", state = function() return { shown = false } e
             return
         end
         fighter:add_magic_charge(tick.delta_frames / OVERCHARGE_FILL)
-        if not st.shown then
+        if not st.shown or tick.frame >= st.icon_due then
             st.shown = true
-            fighter:show_status_icon("uw_overcharge", ICON.overcharge, 36000)
+            st.icon_due = tick.frame + ICON_REFRESH
+            fighter:show_status_icon("uw_overcharge", ICON.overcharge, ICON_FRAMES)
         end
     end,
 } }
@@ -329,8 +330,8 @@ RULES.vanishing = { art = "purple", round = true, state = function() return { du
         if not on then
             st.due = -1
             if st.hidden_until >= 0 then
-                st.hidden_until = -1
                 fighter:clear_model_color()
+                st.hidden_until = -1
             end
             return
         end
