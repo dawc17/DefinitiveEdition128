@@ -663,8 +663,22 @@ local guard = {
         local pulse = wave < 1 and wave or 2 - wave
         fighter:set_model_color(glow(run.boss, grown * (0.4 + 0.6 * pulse)), 8)
     end,
-    on_damage_resolving = function(_, fighter)
-        if run and run.hold_until then fighter:scale_incoming_damage(0) end
+    on_damage_resolving = function(_, fighter, event)
+        if not run then return end
+        if run.hold_until then
+            fighter:scale_incoming_damage(0)
+            return
+        end
+        -- A hit bigger than what is left of the seal stops just under its floor, so the seal breaks
+        -- as usual. Before, one huge hit killed him through the later seals, and Gold Seal progress
+        -- missed them (Emerald, 2026-12-07).
+        local floor = run.boss.seals[run.seal].floor
+        if floor <= 0 or event.damage <= 0 then return end
+        local now = fighter:snapshot()
+        local health = now and now.self and now.self.health
+        if not health then return end
+        local most = math.max(0, health - floor * 0.99)
+        if event.damage > most then fighter:scale_incoming_damage(most / event.damage) end
     end,
     -- An attack that ignores invulnerability still lands: it does not make him flinch either.
     on_hit_pre_crit = function(_, fighter, event)

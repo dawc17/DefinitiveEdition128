@@ -74,8 +74,9 @@ local CODEX = {
 }
 -- Rules taken out of the game keep their place (their bit), but count for nothing: a saved
 -- codex drops them and the codex page no longer shows them. Gale: Seby, 2026-12-02 (its push
--- broke Hoaxen's tentacles and the Composite Sword).
-local RETIRED = { gale = true }
+-- broke Hoaxen's tentacles and the Composite Sword). Unflinching: Seby, 2026-12-05 (it froze Son of
+-- Heaven mid-air in his meditation and kept stunned bosses stunned).
+local RETIRED = { gale = true, unflinching = true }
 local PLACE, SHOWN = {}, {}
 for index, name in ipairs(CODEX) do
     if not RETIRED[name] then
