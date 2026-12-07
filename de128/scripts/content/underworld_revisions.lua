@@ -134,6 +134,36 @@ local function revise_faradeya(data)
     end
 end
 
+-- Saturn lays mines instead of drawing her blaster (Seby, 2026-12-05): the core PERK_MINE, whose
+-- native MinePlayerBot cast the boss AI throws on its own, as Cypher does in Act 7. Cypher's
+-- 480-frame recharge; the hard twin keeps the blaster's shorter ratio (550/660).
+local SATURN, BLASTER, MINE = "Girl_Saturn", "core:perks/PERK_SUPER_BLASTER", "core:perks/PERK_MINE"
+local function revise_saturn(data)
+    for name, frames in pairs({ BOSS_12 = 480, BOSS_12_HARDMODE = 400 }) do
+        local _, _, battle = find_battle(data, name)
+        local replaced = 0
+        for _, fight in ipairs(battle.fights) do
+            for position, row in ipairs(fight.warriors) do
+                if row.template == SATURN then
+                    local perks = {}
+                    for index, perk in ipairs(row.perks or {}) do
+                        if perk.perk == BLASTER then
+                            perks[index] = { perk = MINE, frames = frames }
+                            replaced = replaced + 1
+                        else
+                            perks[index] = perk
+                        end
+                    end
+                    local revised = copy(row)
+                    revised.perks = perks
+                    fight.warriors[position] = revised
+                end
+            end
+        end
+        assert(replaced > 0, name .. ": Saturn is expected to have the blaster")
+    end
+end
+
 local function place_battle(data, name, place)
     for _, battle_name in ipairs({ name, name .. "_HARDMODE" }) do
         local _, _, battle = find_battle(data, battle_name)
@@ -156,6 +186,7 @@ local function apply(data)
     revise_prince(data)
     revise_puppeteer(data)
     revise_faradeya(data)
+    revise_saturn(data)
     revise_places(data)
     return data
 end

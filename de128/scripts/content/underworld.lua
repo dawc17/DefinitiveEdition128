@@ -16,7 +16,6 @@ local hermit_storm = require("content.hermit_storm")
 local war_whirl = require("content.war_whirl")
 local gatekeeper_power_field = require("content.gatekeeper_power_field")
 local blackness_grasp = require("content.blackness_grasp")
-local saturn_blaster = require("content.saturn_blaster")
 local dandy_lightning_chain = require("content.dandy_lightning_chain")
 local raid_boss_abilities = require("content.raid_boss_abilities")
 local widow_teleportation = require("content.widow_teleportation")
@@ -113,16 +112,6 @@ local function install(raid_charge_rule)
                 chance_factor = row.chance_factor, frames = frames, parameters = row.parameters }
         end
         return result
-    end
-    local function saturn_tactic(warrior)
-        for _, row in ipairs(warrior.perks or {}) do
-            if row.perk == "core:perks/PERK_SUPER_BLASTER" and
-                row.parameters and row.parameters.InitialFrames == 300 then
-                if row.frames == 660 then return saturn_blaster.tactic end
-                if row.frames == 550 then return saturn_blaster.power_tactic end
-            end
-        end
-        error("Saturn's archived Blaster timing is missing or unsupported")
     end
     local function blackness_tactic(warrior)
         for _, row in ipairs(warrior.perks or {}) do
@@ -299,11 +288,10 @@ local function install(raid_charge_rule)
                             (kind == "Girl_Drakaina" and war_whirl.tactic or
                             (kind == "Cyborg_Gatekeeper" and gatekeeper_power_field.tactic or
                             ((kind == "Girl_Blackness" or kind == "Girl_Faradeya") and blackness_tactic(w) or
-                            (kind == "Girl_Saturn" and saturn_tactic(w) or
                             (kind == "Man_Dandy" and dandy_tactic(w) or
                             (kind == "Man_Hoaxen" and raid_boss_abilities.hoaxen or
                             (kind == "Man_Stalker" and hunter_tactic(w) or
-                            (kind == "Man_Berstuuk" and raid_boss_abilities.berstuuk or w.tactic))))))))))
+                            (kind == "Man_Berstuuk" and raid_boss_abilities.berstuuk or w.tactic)))))))))
                         if kind == "Man_Arkhos" then tactic = raid_boss_abilities.arkhos end
                         if kind == "Man_Tenebris" then tactic = raid_boss_abilities.tenebris end
                         tactic = teleport_tactic(w) or tactic

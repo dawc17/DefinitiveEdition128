@@ -16,6 +16,9 @@ local STORY_BOSSES = {
       looks = { "core:items/armor/body_butcher", "core:items/helm/head_butcher" } },
     { template = "wasp_naginata", avatar = "boss_wasp", name = "NAME_WASP",
       looks = { "core:items/helm/head_wasp" } },
+    -- Widow names her mask before the Underworld's young Widow, who wears it too (Seby, 2026-12-04).
+    { template = "huntress_fan", avatar = "boss_huntress", name = "NAME_WIDOW",
+      looks = { "core:items/helm/head_huntress" } },
     { template = "man_z7_titan", avatar = "boss_titan", name = "BOSS_TITAN",
       looks = { "core:items/armor/body_titan", "core:items/helm/head_titan" } },
     { template = "man_z7_hero_mephisto", avatar = "man_hero_composite_sword", name = "NAME_MEPHISTO",

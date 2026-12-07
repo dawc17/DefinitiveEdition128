@@ -113,6 +113,11 @@ local POOLS = {
 local SLOT_ORDER = { "weapon", "ranged", "magic", "armor", "helm" }
 -- Magic charge enchantments do nothing for an enemy without magic (Seby, 2026-12-03).
 local NEEDS_MAGIC = { magic_damage_recharge = true, magic_pain_recharge = true }
+-- Act 1 enemies only get the forge's Simple recipe types, never Medium ones (Seby, 2026-12-04).
+local SIMPLE = { precision = true, overheat = true, intoxication = true, weakness = true,
+    magic_damage_recharge = true, bloodrage = true, overheat_defense = true, rejuvenation = true,
+    damage_absorption_body = true, damage_absorption_head = true, magic_pain_recharge = true }
+local function act_one(fight_id) return tostring(fight_id):find(":fights/zone_1/", 1, true) ~= nil end
 local ENCHANTMENT_PREFIX = "core:perks/perk_item_special_"
 
 local PERKS = {}
@@ -158,7 +163,9 @@ local function roll(seed, fight_id, enemy, tier)
         -- Earlier picks never depend on count, so Hard's picks are the front of Very Hard's.
         local options = {}
         for _, kind in ipairs(POOLS[slot]) do
-            if not used[kind] and (has_magic or not NEEDS_MAGIC[kind]) then options[#options + 1] = kind end
+            if not used[kind] and (has_magic or not NEEDS_MAGIC[kind]) and (SIMPLE[kind] or not act_one(fight_id)) then
+                options[#options + 1] = kind
+            end
         end
         if #options > 0 then
             local kind = options[next_value(#options)]
