@@ -4,6 +4,10 @@ local sf2 = require("sf2")
 -- close-range strike and their cleanup. The reviewed DE caster's RaidCharge input and
 -- priority 200 are in the game's moves.xml, so the move needs no patch.
 
+-- Within CLOSE of the player she does not back off for the pistol; she backs off for at most
+-- RETREAT_FRAMES of every RETREAT_CYCLE.
+local CLOSE, RETREAT_FRAMES, RETREAT_CYCLE = 110, 90, 240
+
 local function register_tactic(id, cooldown)
     return sf2.ai.register {
         id = id, template = "Aggressive",
@@ -13,6 +17,7 @@ local function register_tactic(id, cooldown)
             for _, action in ipairs(event.actions) do
                 if ready and action.name == "SaturnBlasterAbilityPlayer" then
                     memory.next_blaster_frame = event.frame + cooldown
+                    memory.retreat_from = nil
                     return action
                 end
                 if action.name == "StepBack" then retreat = action end
@@ -27,8 +32,17 @@ local function register_tactic(id, cooldown)
                 end
                 return retreat or "wait"
             end
-            if retreat then return retreat end
-            return "wait"
+            -- The pistol is not on offer (she is too close): she backs off for a while to make
+            -- room, but within reach of the player, or once the retreat has run its course, her
+            -- native tactic plays (blocks, strikes, throws). Waiting for the pistol alone, she let
+            -- herself be thrown forever (Emerald, 2026-12-05).
+            if not memory.retreat_from or event.frame - memory.retreat_from >= RETREAT_CYCLE then
+                memory.retreat_from = event.frame
+            end
+            local me, them = event.self, event.opponent
+            local gap = (me and them) and math.abs(them.position.x - me.position.x) or 0
+            if retreat and gap >= CLOSE and event.frame - memory.retreat_from < RETREAT_FRAMES then return retreat end
+            return nil
         end,
     }
 end
