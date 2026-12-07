@@ -6,6 +6,30 @@ local sensei_art = require("content.sensei_art")
 local seals = require("content.underworld_seals")
 local words = require("content.text")
 
+-- Son of Heaven has no raid story in the DE sources. His is the 2026 Lunar New Year event's
+-- (dlgCNY20*, in chinese_new_year_2026.xml's order), whose boss wears his portrait; the
+-- assistant is May, the event's default, and Sensei's empty loss line is left out (Seby, 2026-12-07).
+if not story.bosses.BOSS_SON_OF_HEAVEN then
+    local function boss(key, button) return { title = "RAIDBOSS_CNY_Title", text = key, portrait = "new_man_shuang_gou", button = button or "dlgStoryBtnMore" } end
+    local function may(key, button) return { title = "characterMay", text = key, portrait = "character_may_1", button = button or "dlgStoryBtnMore" } end
+    local entry = boss("dlgCNY20AnnounceBoss_4", "dlgStoryBtnFight")
+    entry.launch = true
+    story.bosses.BOSS_SON_OF_HEAVEN = {
+        enter = {
+            boss("dlgCNY20AnnounceBoss_1"), may("dlgCNY20AnnounceAssistant_1"),
+            { title = "characterSensei", text = "dlgCNY20AnnounceSensei_1", portrait = "character_sensei", button = "dlgStoryBtnMore" },
+            boss("dlgCNY20AnnounceBoss_2"), boss("dlgCNY20AnnounceBoss_3"), may("dlgCNY20AnnounceAssistant_2"), entry,
+        },
+        loss = { boss("dlgCNY20Boss_Win", "OK") },
+        win = { boss("dlgCNY20Boss_Loose"), may("dlgCNY20Assistant_Loose", "OK") },
+    }
+    for _, key in ipairs { "dlgCNY20AnnounceBoss_1", "dlgCNY20AnnounceBoss_2", "dlgCNY20AnnounceBoss_3",
+        "dlgCNY20AnnounceBoss_4", "dlgCNY20AnnounceAssistant_1", "dlgCNY20AnnounceAssistant_2",
+        "dlgCNY20AnnounceSensei_1", "dlgCNY20Boss_Win", "dlgCNY20Boss_Loose", "dlgCNY20Assistant_Loose" } do
+        text[key] = text[key] or words.get(key)
+    end
+end
+
 -- The debug menu's button for the first-visit guide (read while loading, like all DE128 words).
 local DEBUG_GUIDE = words.read("de128.uw_meta.guide.debug")
 
