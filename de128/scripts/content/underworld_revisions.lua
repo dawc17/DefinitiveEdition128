@@ -111,6 +111,29 @@ local function revise_puppeteer(data)
     battle.preview_sprite = "core:de128/sprites/underworld/preview_puppeteer"
 end
 
+-- Faradeya: the archive's first fight is the 2024 event's scripted loss, the player made Nrityu
+-- with her fixed gear (level-free) and 100000-aspect enchantments against a full raid boss. As a
+-- sealed boss fight it could not be won (Emerald, 2026-12-05), so the player fights her in their
+-- own gear, as every other boss.
+local NRITYU = { avatar = true, name = true, equip_item = true }
+local function revise_faradeya(data)
+    for _, name in ipairs({ "BOSS_FARADEYA", "BOSS_FARADEYA_HARDMODE" }) do
+        local _, _, battle = find_battle(data, name)
+        for _, fight in ipairs(battle.fights) do
+            local rules, removed = {}, 0
+            for _, rule in ipairs(fight.rules or {}) do
+                if NRITYU[rule.kind] or (rule.kind == "perk" and rule.target == "player") then
+                    removed = removed + 1
+                else
+                    rules[#rules + 1] = rule
+                end
+            end
+            assert(removed > 0, name .. " no longer makes the player Nrityu")
+            fight.rules = rules
+        end
+    end
+end
+
 local function place_battle(data, name, place)
     for _, battle_name in ipairs({ name, name .. "_HARDMODE" }) do
         local _, _, battle = find_battle(data, battle_name)
@@ -132,6 +155,7 @@ local function apply(data)
     scrap(data)
     revise_prince(data)
     revise_puppeteer(data)
+    revise_faradeya(data)
     revise_places(data)
     return data
 end
