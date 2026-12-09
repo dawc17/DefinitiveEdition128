@@ -42,6 +42,7 @@ require("content.lightning_chain_cast")
 require("content.shop")
 require("content.underworld_equipment")
 require("content.titan_reward_equipment")
+require("content.signature_weapon")
 -- Ranged throws recharge for 4 s and a ranged hit silences the opponent's magic for 5 s.
 require("content.ranged_recharge")
 require("content.rewards")
