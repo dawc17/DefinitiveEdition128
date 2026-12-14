@@ -221,7 +221,22 @@ end
 -- One on_prepare per mod: the difficulty's plan, plus the pacing perks core-perk bosses need
 -- for DE128's own ability casts (content.boss_abilities).
 local core_boss_pace_enemies = require("content.boss_abilities").core_boss_pace_enemies
+-- Advertise the bridge to its dependent mod without changing either save.
+sf2.text.register { id = "shades_compat_bridge", language = "eng", value = "shades_de128_bridge_v1" }
+local SHADES_STRENGTH = { easy = 0.85, medium = 1.00, hard = 1.15, very_hard = 1.35 }
+
 sf2.battles.on_prepare(function(fight)
+    local id = fight.id or ""
+    if id:find("^shades_roguelike:fights/") or id:find("|shades_roguelike:fights/", 1, true) then
+        if fight.id:find("shades_sanctuary", 1, true) then return nil end
+        local choice = sf2.saves.get(OPTION)
+        local strength = SHADES_STRENGTH[choice] or SHADES_STRENGTH.medium
+        if not fight.preview then
+            sf2.log.info(string.format("Shades compatibility: DE128 difficulty=%s strength=%.2f",
+                choice or "medium", strength))
+        end
+        return { strength = strength }
+    end
     local plan = difficulty_plan(fight)
     local paces = core_boss_pace_enemies(fight)
     if paces == nil then return plan end
